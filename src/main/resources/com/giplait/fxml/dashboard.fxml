@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.Font?>
+
+<BorderPane xmlns="http://javafx.com/javafx/8"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.giplait.inventory.presentation.controller.DashboardController"
+            style="-fx-background-color: #f0f2f5;">
+
+    <!-- ==================== TOP HEADER ==================== -->
+    <top>
+        <VBox spacing="0">
+            <!-- Main Header -->
+            <HBox alignment="CENTER_LEFT" style="-fx-background-color: #1a365d; -fx-padding: 16 30;">
+                <Label text="🥛 GIPLAIT ERP" style="-fx-font-size: 24px; -fx-font-weight: bold; -fx-text-fill: white;"/>
+                <Region HBox.hgrow="ALWAYS"/>
+                <Label fx:id="dateTimeLabel" style="-fx-text-fill: #a0aec0; -fx-font-size: 14px; -fx-padding: 0 20 0 0;"/>
+                <Label fx:id="userLabel" style="-fx-text-fill: white; -fx-font-size: 14px; -fx-font-weight: bold;"/>
+                <Button text="🚪 Déconnexion" onAction="#handleLogout"
+                        style="-fx-background-color: transparent; -fx-text-fill: #a0aec0; -fx-font-size: 13px; -fx-cursor: hand; -fx-padding: 8 15; -fx-border-color: #4a5568; -fx-border-radius: 6;"/>
+            </HBox>
+
+            <!-- Welcome Banner -->
+            <HBox style="-fx-background-color: linear-gradient(to right, #2b6cb0, #3182ce); -fx-padding: 20 30;">
+                <VBox spacing="5">
+                    <Label fx:id="welcomeLabel" style="-fx-font-size: 20px; -fx-font-weight: bold; -fx-text-fill: white;"/>
+                    <Label fx:id="roleLabel" style="-fx-font-size: 14px; -fx-text-fill: #bee3f8;"/>
+                </VBox>
+            </HBox>
+        </VBox>
+    </top>
+
+    <!-- ==================== DYNAMIC CONTENT ==================== -->
+    <center>
+        <ScrollPane fitToWidth="true" style="-fx-background-color: transparent; -fx-padding: 0;" VBox.vgrow="ALWAYS">
+            <VBox fx:id="dashboardContent" spacing="0" style="-fx-padding: 20 30;">
+                <!-- Content dynamically built by DashboardBuilder -->
+            </VBox>
+        </ScrollPane>
+    </center>
+
+</BorderPane>

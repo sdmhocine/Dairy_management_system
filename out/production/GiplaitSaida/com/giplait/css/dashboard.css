@@ -1,0 +1,405 @@
+/* ============================================================
+   GIPLAIT ERP — dashboard.css
+   Companion stylesheet for DashboardController / DashboardBuilder
+   ============================================================ */
+
+/* ── Root variables ──────────────────────────────────────── */
+.root {
+    -fx-font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+    -fx-font-size: 13px;
+    -giplait-dark:        #0d1117;
+    -giplait-surface:     #161b22;
+    -giplait-border:      rgba(255,255,255,0.08);
+    -giplait-text-muted:  rgba(255,255,255,0.45);
+    -giplait-green:       #1a8f5c;
+    -giplait-green-text:  #4eca8b;
+}
+
+/* ── Shell ───────────────────────────────────────────────── */
+.erp-shell {
+    -fx-background-color: #f4f5f7;
+}
+
+/* ── Sidebar ─────────────────────────────────────────────── */
+.sidebar {
+    -fx-background-color: #0d1117;
+    -fx-min-width: 220px;
+    -fx-max-width: 220px;
+    -fx-pref-width: 220px;
+}
+
+.sidebar-brand-name {
+    -fx-font-size: 15px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #f0f6fc;
+}
+
+.sidebar-brand-sub {
+    -fx-font-size: 11px;
+    -fx-text-fill: rgba(255,255,255,0.30);
+}
+
+.sidebar-section-label {
+    -fx-font-size: 10px;
+    -fx-font-weight: bold;
+    -fx-text-fill: rgba(255,255,255,0.30);
+    -fx-padding: 0 8 4 8;
+}
+
+.sidebar-nav-item {
+    -fx-font-size: 13px;
+    -fx-text-fill: rgba(255,255,255,0.55);
+    -fx-padding: 8 10;
+    -fx-background-radius: 6;
+    -fx-cursor: hand;
+}
+
+.sidebar-nav-item:hover {
+    -fx-background-color: rgba(255,255,255,0.06);
+    -fx-text-fill: rgba(255,255,255,0.85);
+}
+
+.sidebar-nav-item.active {
+    -fx-background-color: rgba(26,143,92,0.20);
+    -fx-text-fill: #4eca8b;
+}
+
+/* ── Sidebar user row ────────────────────────────────────── */
+.sidebar-avatar {
+    -fx-min-width: 30px;
+    -fx-min-height: 30px;
+    -fx-max-width: 30px;
+    -fx-max-height: 30px;
+    -fx-background-color: #1a3a5c;
+    -fx-background-radius: 15;
+    -fx-font-size: 11px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #7ab3e0;
+    -fx-alignment: center;
+}
+
+.sidebar-user-name {
+    -fx-font-size: 12px;
+    -fx-text-fill: rgba(255,255,255,0.75);
+}
+
+.sidebar-user-role {
+    -fx-font-size: 10px;
+    -fx-text-fill: rgba(255,255,255,0.30);
+}
+
+.logout-button {
+    -fx-background-color: transparent;
+    -fx-border-color: rgba(255,255,255,0.10);
+    -fx-border-radius: 6;
+    -fx-background-radius: 6;
+    -fx-text-fill: rgba(255,255,255,0.35);
+    -fx-font-size: 12px;
+    -fx-cursor: hand;
+    -fx-padding: 6 10;
+}
+
+.logout-button:hover {
+    -fx-background-color: rgba(220,50,50,0.10);
+    -fx-border-color: rgba(220,50,50,0.30);
+    -fx-text-fill: #e05c5c;
+}
+
+/* ── Topbar ──────────────────────────────────────────────── */
+.topbar {
+    -fx-background-color: white;
+    -fx-border-color: transparent transparent #e1e4e8 transparent;
+    -fx-border-width: 0 0 1 0;
+    -fx-padding: 0 24;
+    -fx-min-height: 56px;
+    -fx-max-height: 56px;
+    -fx-alignment: center-left;
+}
+
+.topbar-title {
+    -fx-font-size: 15px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #1a1a2a;
+}
+
+.topbar-badge {
+    -fx-font-size: 11px;
+    -fx-font-weight: bold;
+    -fx-padding: 3 10;
+    -fx-background-radius: 20;
+}
+
+.topbar-badge.badge-default {
+    -fx-background-color: #dcfce7;
+    -fx-text-fill: #166534;
+}
+
+.topbar-badge.badge-admin {
+    -fx-background-color: #dbeafe;
+    -fx-text-fill: #1e40af;
+}
+
+.topbar-badge.badge-readonly {
+    -fx-background-color: #fef3c7;
+    -fx-text-fill: #92400e;
+}
+
+.topbar-date {
+    -fx-font-size: 12px;
+    -fx-text-fill: #6b7280;
+}
+
+/* ── KPI cards ───────────────────────────────────────────── */
+.kpi-grid {
+    -fx-hgap: 12;
+    -fx-vgap: 12;
+}
+
+.kpi-card {
+    -fx-background-color: white;
+    -fx-background-radius: 10;
+    -fx-border-color: #e1e4e8;
+    -fx-border-radius: 10;
+    -fx-border-width: 0.5;
+    -fx-padding: 16 18;
+    -fx-cursor: hand;
+}
+
+.kpi-card:hover {
+    -fx-border-color: #c0c6ce;
+}
+
+.kpi-label {
+    -fx-font-size: 10px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #6b7280;
+}
+
+.kpi-value {
+    -fx-font-size: 26px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #111827;
+}
+
+.kpi-value-danger {
+    -fx-text-fill: #dc2626;
+}
+
+.kpi-sub {
+    -fx-font-size: 11px;
+    -fx-text-fill: #9ca3af;
+}
+
+.kpi-trend {
+    -fx-font-size: 11px;
+    -fx-padding: 2 7;
+    -fx-background-radius: 4;
+}
+
+.kpi-trend.up   { -fx-background-color: #dcfce7; -fx-text-fill: #166534; }
+.kpi-trend.down { -fx-background-color: #fee2e2; -fx-text-fill: #991b1b; }
+.kpi-trend.warn { -fx-background-color: #fef3c7; -fx-text-fill: #92400e; }
+.kpi-trend.info { -fx-background-color: #dbeafe; -fx-text-fill: #1e40af; }
+
+/* ── Module sections ─────────────────────────────────────── */
+.module-section {
+    -fx-background-color: white;
+    -fx-background-radius: 10;
+    -fx-border-color: #e1e4e8;
+    -fx-border-radius: 10;
+    -fx-border-width: 0.5;
+}
+
+.module-header {
+    -fx-padding: 14 18;
+    -fx-border-color: transparent transparent #e1e4e8 transparent;
+    -fx-border-width: 0 0 0.5 0;
+    -fx-alignment: center-left;
+    -fx-spacing: 10;
+}
+
+.module-dot {
+    -fx-min-width: 8;
+    -fx-max-width: 8;
+    -fx-min-height: 8;
+    -fx-max-height: 8;
+    -fx-background-radius: 4;
+}
+
+.module-title {
+    -fx-font-size: 13px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #111827;
+}
+
+.module-count {
+    -fx-font-size: 11px;
+    -fx-text-fill: #9ca3af;
+}
+
+/* ── Action tiles ────────────────────────────────────────── */
+.module-tile-grid {
+    -fx-hgap: 0;
+    -fx-vgap: 0;
+    -fx-padding: 0;
+}
+
+.action-tile {
+    -fx-padding: 16 18;
+    -fx-pref-width: 200px;
+    -fx-min-width: 160px;
+    -fx-cursor: hand;
+    -fx-border-color: transparent #e1e4e8 #e1e4e8 transparent;
+    -fx-border-width: 0 0.5 0.5 0;
+}
+
+.action-tile-hover {
+    -fx-background-color: #f9fafb;
+}
+
+.tile-icon-box {
+    -fx-min-width: 34px;
+    -fx-max-width: 34px;
+    -fx-min-height: 34px;
+    -fx-max-height: 34px;
+    -fx-background-radius: 8;
+}
+
+.tile-name {
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #111827;
+}
+
+.tile-desc {
+    -fx-font-size: 11px;
+    -fx-text-fill: #6b7280;
+    -fx-wrap-text: true;
+}
+
+/* ── Accent classes (dot + icon box colours) ─────────────── */
+.accent-red    { -fx-background-color: rgba(220,50,50,0.12);    }
+.accent-blue   { -fx-background-color: rgba(74,158,255,0.12);   }
+.accent-purple { -fx-background-color: rgba(167,139,250,0.12);  }
+.accent-amber  { -fx-background-color: rgba(245,166,35,0.12);   }
+.accent-teal   { -fx-background-color: rgba(20,184,166,0.12);   }
+.accent-green  { -fx-background-color: rgba(78,202,139,0.12);   }
+.accent-gray   { -fx-background-color: rgba(136,153,204,0.12);  }
+
+/* dot colours (override background-color with a solid fill) */
+.module-dot.accent-red    { -fx-background-color: #e05c5c; }
+.module-dot.accent-blue   { -fx-background-color: #4a9eff; }
+.module-dot.accent-purple { -fx-background-color: #a78bfa; }
+.module-dot.accent-amber  { -fx-background-color: #f5a623; }
+.module-dot.accent-teal   { -fx-background-color: #14b8a6; }
+.module-dot.accent-green  { -fx-background-color: #4eca8b; }
+.module-dot.accent-gray   { -fx-background-color: #8899cc; }
+
+/* ── Activity feed ───────────────────────────────────────── */
+.activity-row {
+    -fx-padding: 12 18;
+    -fx-border-color: transparent transparent #e1e4e8 transparent;
+    -fx-border-width: 0 0 0.5 0;
+    -fx-alignment: center-left;
+    -fx-cursor: hand;
+}
+
+.activity-row:hover { -fx-background-color: #f9fafb; }
+
+.activity-avatar {
+    -fx-min-width: 28px;
+    -fx-max-width: 28px;
+    -fx-min-height: 28px;
+    -fx-max-height: 28px;
+    -fx-background-radius: 14;
+    -fx-font-size: 11px;
+    -fx-font-weight: bold;
+    -fx-alignment: center;
+}
+
+.avatar-ok     { -fx-background-color: rgba(78,202,139,0.15);  -fx-text-fill: #4eca8b; }
+.avatar-warn   { -fx-background-color: rgba(245,166,35,0.15);  -fx-text-fill: #f5a623; }
+.avatar-danger { -fx-background-color: rgba(220,50,50,0.15);   -fx-text-fill: #e05c5c; }
+.avatar-info   { -fx-background-color: rgba(74,158,255,0.15);  -fx-text-fill: #4a9eff; }
+
+.activity-text {
+    -fx-font-size: 12px;
+    -fx-text-fill: #111827;
+}
+
+.activity-time {
+    -fx-font-size: 11px;
+    -fx-text-fill: #9ca3af;
+}
+
+.activity-chip {
+    -fx-font-size: 10px;
+    -fx-padding: 2 7;
+    -fx-background-radius: 4;
+}
+
+.chip-ok     { -fx-background-color: #dcfce7; -fx-text-fill: #166534; }
+.chip-warn   { -fx-background-color: #fef3c7; -fx-text-fill: #92400e; }
+.chip-danger { -fx-background-color: #fee2e2; -fx-text-fill: #991b1b; }
+.chip-info   { -fx-background-color: #dbeafe; -fx-text-fill: #1e40af; }
+
+/* ── Alert panel ─────────────────────────────────────────── */
+.alert-row {
+    -fx-padding: 11 18;
+    -fx-border-color: transparent transparent #e1e4e8 transparent;
+    -fx-border-width: 0 0 0.5 0;
+    -fx-alignment: center-left;
+    -fx-cursor: hand;
+    -fx-spacing: 12;
+}
+
+.alert-row:hover { -fx-background-color: #f9fafb; }
+
+.alert-bar {
+    -fx-min-width: 3px;
+    -fx-max-width: 3px;
+    -fx-background-radius: 2;
+}
+
+.bar-danger { -fx-background-color: #e05c5c; }
+.bar-warn   { -fx-background-color: #f5a623; }
+.bar-info   { -fx-background-color: #4a9eff; }
+
+.alert-title {
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #111827;
+}
+
+.alert-sub {
+    -fx-font-size: 11px;
+    -fx-text-fill: #6b7280;
+}
+
+.alert-chip {
+    -fx-font-size: 10px;
+    -fx-padding: 2 8;
+    -fx-background-radius: 4;
+}
+
+/* ── Access denied ───────────────────────────────────────── */
+.access-denied-pane {
+    -fx-padding: 60;
+    -fx-alignment: center;
+}
+
+.access-denied-icon {
+    -fx-font-size: 48px;
+}
+
+.access-denied-title {
+    -fx-font-size: 22px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #dc2626;
+}
+
+.access-denied-message {
+    -fx-font-size: 13px;
+    -fx-text-fill: #6b7280;
+    -fx-text-alignment: center;
+}

@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx/8"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.giplait.inventory.presentation.controller.SpfStockController"
+            style="-fx-background-color: #f5f5f5;">
+
+    <top>
+        <VBox spacing="0">
+            <HBox alignment="CENTER_LEFT" style="-fx-background-color: #1a5276; -fx-padding: 15 25;">
+                <Label text="📦 SPF - STOCK PRODUITS FINIS"
+                       style="-fx-font-size: 22px; -fx-font-weight: bold; -fx-text-fill: white;"/>
+                <Region HBox.hgrow="ALWAYS"/>
+                <Label fx:id="userLabel" style="-fx-text-fill: #aed6f1; -fx-font-size: 14px;"/>
+            </HBox>
+
+            <!-- Stats Bar -->
+            <HBox spacing="0" style="-fx-background-color: #34495e;">
+                <VBox alignment="CENTER" style="-fx-padding: 8 25; -fx-background-color: #2ecc71;" prefWidth="150">
+                    <Label text="TOTAL PRODUITS" style="-fx-text-fill: white; -fx-font-size: 11px;"/>
+                    <Label fx:id="totalLabel" text="0" style="-fx-text-fill: white; -fx-font-size: 28px; -fx-font-weight: bold;"/>
+                </VBox>
+                <VBox alignment="CENTER" style="-fx-padding: 8 25;" prefWidth="150">
+                    <Label text="STOCK BAS" style="-fx-text-fill: #bdc3c7; -fx-font-size: 11px;"/>
+                    <Label fx:id="lowStockLabel" text="0" style="-fx-text-fill: #f39c12; -fx-font-size: 28px; -fx-font-weight: bold;"/>
+                </VBox>
+                <VBox alignment="CENTER" style="-fx-padding: 8 25;" prefWidth="150">
+                    <Label text="RUPTURE" style="-fx-text-fill: #bdc3c7; -fx-font-size: 11px;"/>
+                    <Label fx:id="outOfStockLabel" text="0" style="-fx-text-fill: #e74c3c; -fx-font-size: 28px; -fx-font-weight: bold;"/>
+                </VBox>
+                <Region HBox.hgrow="ALWAYS"/>
+                <VBox alignment="CENTER_RIGHT" style="-fx-padding: 8 20;">
+                    <Label text="Valeur totale" style="-fx-text-fill: #bdc3c7; -fx-font-size: 11px;"/>
+                    <Label fx:id="valueLabel" text="0 DA" style="-fx-text-fill: #2ecc71; -fx-font-size: 20px; -fx-font-weight: bold;"/>
+                </VBox>
+            </HBox>
+        </VBox>
+    </top>
+
+    <center>
+        <VBox spacing="10" style="-fx-padding: 15; -fx-background-color: white;">
+
+            <HBox spacing="10">
+                <TextField fx:id="searchField" promptText="🔍 Rechercher par nom ou SKU..." HBox.hgrow="ALWAYS"/>
+                <ComboBox fx:id="categoryFilter" promptText="Catégorie" prefWidth="150"/>
+                <Button text="🔄 Actualiser" onAction="#handleRefresh"
+                        style="-fx-background-color: #3498db; -fx-text-fill: white;"/>
+            </HBox>
+
+            <TableView fx:id="productTable" VBox.vgrow="ALWAYS">
+                <columns>
+                    <TableColumn fx:id="colSku" text="SKU" prefWidth="130"/>
+                    <TableColumn fx:id="colName" text="Produit" prefWidth="250"/>
+                    <TableColumn fx:id="colCategory" text="Catégorie" prefWidth="150"/>
+                    <TableColumn fx:id="colStock" text="Stock" prefWidth="100"/>
+                    <TableColumn fx:id="colUnit" text="Unité" prefWidth="70"/>
+                    <TableColumn fx:id="colSellingPrice" text="Prix vente (DA)" prefWidth="120"/>
+                    <TableColumn fx:id="colStatus" text="Statut" prefWidth="120"/>
+                    <TableColumn fx:id="colExpiry" text="DLC" prefWidth="110"/>
+                </columns>
+            </TableView>
+
+        </VBox>
+    </center>
+
+</BorderPane>

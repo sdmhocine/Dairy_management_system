@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox spacing="15" xmlns="http://javafx.com/javafx/8"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.giplait.inventory.presentation.controller.OvertimeFormController"
+      style="-fx-padding: 20; -fx-background-color: white; -fx-min-width: 500;">
+
+    <Label text="⏱️ DÉCLARATION D'HEURES SUPPLÉMENTAIRES"
+           style="-fx-font-size: 18px; -fx-font-weight: bold; -fx-text-fill: #2c3e50;"/>
+
+    <Separator/>
+
+    <GridPane hgap="15" vgap="12">
+        <columnConstraints>
+            <ColumnConstraints minWidth="120"/>
+            <ColumnConstraints hgrow="ALWAYS"/>
+        </columnConstraints>
+
+        <Label text="Employé:" style="-fx-font-weight: bold;"/>
+        <ComboBox fx:id="employeeCombo" promptText="Sélectionner un employé" GridPane.columnIndex="1"/>
+
+        <Label text="Date:" GridPane.rowIndex="1" style="-fx-font-weight: bold;"/>
+        <DatePicker fx:id="overtimeDatePicker" GridPane.columnIndex="1" GridPane.rowIndex="1" value="${java.time.LocalDate.now()}"/>
+
+        <Label text="Heures effectuées:" GridPane.rowIndex="2" style="-fx-font-weight: bold;"/>
+        <TextField fx:id="hoursField" promptText="ex: 2.5" GridPane.columnIndex="1" GridPane.rowIndex="2"/>
+
+        <Label text="Taux de majoration:" GridPane.rowIndex="3" style="-fx-font-weight: bold;"/>
+        <ComboBox fx:id="rateCombo" GridPane.columnIndex="1" GridPane.rowIndex="3" value="1.5"/>
+
+        <Label text="Motif:" GridPane.rowIndex="4" style="-fx-font-weight: bold;"/>
+        <TextArea fx:id="reasonArea" promptText="Raison des heures supplémentaires..." prefHeight="80" wrapText="true"
+                  GridPane.columnIndex="1" GridPane.rowIndex="4"/>
+    </GridPane>
+
+    <Label fx:id="errorLabel" style="-fx-text-fill: #e74c3c;" visible="false"/>
+
+    <Separator/>
+
+    <HBox spacing="15" alignment="CENTER_RIGHT">
+        <Button text="Annuler" onAction="#handleCancel" prefWidth="100"
+                style="-fx-background-color: #95a5a6; -fx-text-fill: white;"/>
+        <Button text="✅ Enregistrer" onAction="#handleSave" prefWidth="120" defaultButton="true"
+                style="-fx-background-color: #f39c12; -fx-text-fill: white; -fx-font-weight: bold;"/>
+    </HBox>
+
+</VBox>

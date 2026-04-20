@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox spacing="15" xmlns="http://javafx.com/javafx/8"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.giplait.inventory.presentation.controller.GoodsReceptionDetailController"
+      style="-fx-padding: 20; -fx-background-color: white;">
+
+    <Label text="📦 Détail Réception Marchandises" style="-fx-font-size: 18px; -fx-font-weight: bold; -fx-text-fill: #2c3e50;"/>
+
+    <Separator/>
+
+    <GridPane hgap="15" vgap="10" style="-fx-background-color: #f8f9fa; -fx-padding: 15; -fx-background-radius: 5;">
+        <columnConstraints>
+            <ColumnConstraints minWidth="120"/>
+            <ColumnConstraints hgrow="ALWAYS"/>
+            <ColumnConstraints minWidth="120"/>
+            <ColumnConstraints hgrow="ALWAYS"/>
+        </columnConstraints>
+
+        <Label text="N° Réception:" style="-fx-font-weight: bold;"/>
+        <Label fx:id="receptionNumberLabel" text="-" GridPane.columnIndex="1"/>
+
+        <Label text="Date:" GridPane.columnIndex="2" style="-fx-font-weight: bold;"/>
+        <Label fx:id="receptionDateLabel" text="-" GridPane.columnIndex="3"/>
+
+        <Label text="Fournisseur:" GridPane.rowIndex="1" style="-fx-font-weight: bold;"/>
+        <Label fx:id="supplierLabel" text="-" GridPane.columnIndex="1" GridPane.rowIndex="1"/>
+
+        <Label text="Type:" GridPane.columnIndex="2" GridPane.rowIndex="1" style="-fx-font-weight: bold;"/>
+        <Label fx:id="receptionTypeLabel" text="-" GridPane.columnIndex="3" GridPane.rowIndex="1"/>
+
+        <Label text="Statut:" GridPane.rowIndex="2" style="-fx-font-weight: bold;"/>
+        <Label fx:id="statusLabel" text="-" GridPane.columnIndex="1" GridPane.rowIndex="2"/>
+
+        <Label text="BL Fournisseur:" GridPane.columnIndex="2" GridPane.rowIndex="2" style="-fx-font-weight: bold;"/>
+        <Label fx:id="deliveryNoteLabel" text="-" GridPane.columnIndex="3" GridPane.rowIndex="2"/>
+
+        <Label text="Facture:" GridPane.rowIndex="3" style="-fx-font-weight: bold;"/>
+        <Label fx:id="invoiceLabel" text="-" GridPane.columnIndex="1" GridPane.rowIndex="3"/>
+
+        <Label text="Véhicule:" GridPane.columnIndex="2" GridPane.rowIndex="3" style="-fx-font-weight: bold;"/>
+        <Label fx:id="vehicleLabel" text="-" GridPane.columnIndex="3" GridPane.rowIndex="3"/>
+
+        <Label text="Chauffeur:" GridPane.rowIndex="4" style="-fx-font-weight: bold;"/>
+        <Label fx:id="driverLabel" text="-" GridPane.columnIndex="1" GridPane.rowIndex="4"/>
+
+        <Label text="Réceptionné par:" GridPane.columnIndex="2" GridPane.rowIndex="4" style="-fx-font-weight: bold;"/>
+        <Label fx:id="receivedByLabel" text="-" GridPane.columnIndex="3" GridPane.rowIndex="4"/>
+    </GridPane>
+
+    <Label text="📋 Articles reçus" style="-fx-font-weight: bold; -fx-text-fill: #2c3e50;"/>
+
+    <TableView fx:id="linesTable" VBox.vgrow="ALWAYS" prefHeight="200">
+        <columns>
+            <TableColumn fx:id="colSku" text="SKU" prefWidth="100"/>
+            <TableColumn fx:id="colName" text="Produit" prefWidth="200"/>
+            <TableColumn fx:id="colQuantity" text="Quantité" prefWidth="80"/>
+            <TableColumn fx:id="colUnit" text="Unité" prefWidth="60"/>
+            <TableColumn fx:id="colBatch" text="Lot" prefWidth="100"/>
+            <TableColumn fx:id="colCondition" text="État" prefWidth="100"/>
+            <TableColumn fx:id="colStatus" text="Statut" prefWidth="100"/>
+        </columns>
+    </TableView>
+
+    <Label text="Notes:" style="-fx-font-weight: bold;"/>
+    <Label fx:id="notesLabel" text="-" wrapText="true"/>
+
+    <Separator/>
+
+    <HBox alignment="CENTER_RIGHT">
+        <Button text="Fermer" onAction="#handleClose" prefWidth="100"
+                style="-fx-background-color: #2c3e50; -fx-text-fill: white; -fx-cursor: hand;"/>
+    </HBox>
+
+</VBox>

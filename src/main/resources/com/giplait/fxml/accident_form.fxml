@@ -1,0 +1,125 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.*?>
+
+<ScrollPane fitToWidth="true" pannable="true" prefHeight="700.0" prefWidth="850.0"
+            style="-fx-background-color: #f4f7f6;"
+            xmlns="http://javafx.com/javafx/8"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.giplait.inventory.presentation.controller.AccidentFormController">
+    <content>
+        <VBox spacing="20.0" style="-fx-padding: 25; -fx-background-color: transparent;">
+            <children>
+
+                <HBox alignment="CENTER_LEFT" spacing="15.0">
+                    <children>
+                        <VBox HBox.hgrow="ALWAYS">
+                            <children>
+                                <Label style="-fx-text-fill: #7f8c8d; -fx-font-size: 12px; -fx-font-weight: bold;" text="GESTION DES INCIDENTS HSE" />
+                                <Label style="-fx-font-size: 24px; -fx-font-weight: bold; -fx-text-fill: #2c3e50;" text="Déclaration d'Accident de Travail" />
+                            </children>
+                        </VBox>
+                        <VBox alignment="CENTER_RIGHT">
+                            <children>
+                                <Label fx:id="declarationNumberLabel" style="-fx-font-family: 'Monospaced'; -fx-font-size: 14px; -fx-background-color: #ecf0f1; -fx-padding: 5 10; -fx-background-radius: 5;" text="ACC-2026-0001" />
+                                <Label fx:id="dateTimeLabel" style="-fx-text-fill: #95a5a6;" text="20/04/2026 14:30" />
+                            </children>
+                        </VBox>
+                    </children>
+                </HBox>
+
+                <VBox spacing="15.0" style="-fx-background-color: white; -fx-padding: 20; -fx-background-radius: 8; -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.1), 10, 0, 0, 0);">
+                    <children>
+
+                        <Label style="-fx-font-size: 16px; -fx-font-weight: bold; -fx-text-fill: #2980b9;" text="Informations Générales" />
+
+                        <GridPane hgap="20.0" vgap="15.0">
+                            <columnConstraints>
+                                <ColumnConstraints percentWidth="20.0" />
+                                <ColumnConstraints percentWidth="30.0" />
+                                <ColumnConstraints percentWidth="20.0" />
+                                <ColumnConstraints percentWidth="30.0" />
+                            </columnConstraints>
+                            <children>
+                                <Label text="Employé concerné" />
+                                <ComboBox fx:id="employeeCombo" maxWidth="1.7976931348623157E308" promptText="Rechercher..." GridPane.columnIndex="1" />
+                                <Label text="Lieu de l'accident" GridPane.columnIndex="2" />
+                                <TextField fx:id="locationField" promptText="Atelier, Zone..." GridPane.columnIndex="3" />
+                                <Label text="Témoins" GridPane.rowIndex="1" />
+                                <TextField fx:id="witnessField" promptText="Noms des témoins" GridPane.columnIndex="1" GridPane.columnSpan="3" GridPane.rowIndex="1" />
+                            </children>
+                            <rowConstraints>
+                                <RowConstraints />
+                                <RowConstraints />
+                            </rowConstraints>
+                        </GridPane>
+
+                        <Separator prefWidth="200.0" />
+
+                        <Label style="-fx-font-size: 16px; -fx-font-weight: bold; -fx-text-fill: #2980b9;" text="Détails de l'incident" />
+                        <TextArea fx:id="descriptionArea" prefHeight="100.0" promptText="Description des faits..." wrapText="true" />
+
+                        <VBox spacing="10.0" style="-fx-background-color: #fcfcfc; -fx-border-color: #ecf0f1; -fx-border-radius: 5; -fx-padding: 15;">
+                            <children>
+                                <Label style="-fx-font-weight: bold;" text="Blessures et Gravité" />
+                                <TableView fx:id="injuriesTable" prefHeight="150.0">
+                                    <columns>
+                                        <TableColumn fx:id="colBodyPart" prefWidth="150.0" text="Partie du corps" />
+                                        <TableColumn fx:id="colInjuryType" prefWidth="150.0" text="Type de lésion" />
+                                        <TableColumn fx:id="colSeverity" prefWidth="100.0" text="Urgence" />
+                                    </columns>
+                                    <columnResizePolicy>
+                                        <TableView fx:constant="CONSTRAINED_RESIZE_POLICY" />
+                                    </columnResizePolicy>
+                                </TableView>
+                                <HBox spacing="10.0">
+                                    <children>
+                                        <ComboBox fx:id="bodyPartCombo" maxWidth="1.7976931348623157E308" promptText="Localisation" HBox.hgrow="ALWAYS" />
+                                        <ComboBox fx:id="injuryTypeCombo" maxWidth="1.7976931348623157E308" promptText="Type" HBox.hgrow="ALWAYS" />
+                                        <Button onAction="#handleAddInjury" style="-fx-background-color: #27ae60; -fx-text-fill: white;" text="＋ Ajouter" />
+                                    </children>
+                                </HBox>
+                            </children>
+                        </VBox>
+
+                        <GridPane hgap="20.0" vgap="10.0">
+                            <columnConstraints>
+                                <ColumnConstraints percentWidth="25.0" />
+                                <ColumnConstraints percentWidth="75.0" />
+                            </columnConstraints>
+                            <children>
+                                <Label style="-fx-font-weight: bold;" text="Prise en charge :" />
+                                <HBox alignment="CENTER_LEFT" spacing="25.0" GridPane.columnIndex="1">
+                                    <children>
+                                        <RadioButton fx:id="firstAidRadio" text="Infirmerie">
+                                            <toggleGroup>
+                                                <ToggleGroup fx:id="medicalGroup" />
+                                            </toggleGroup>
+                                        </RadioButton>
+                                        <RadioButton fx:id="hospitalRadio" text="Hôpital" toggleGroup="$medicalGroup" />
+                                        <RadioButton fx:id="noneRadio" text="Aucun" toggleGroup="$medicalGroup" />
+                                    </children>
+                                </HBox>
+                            </children>
+                            <rowConstraints>
+                                <RowConstraints />
+                            </rowConstraints>
+                        </GridPane>
+
+                        <Separator prefWidth="200.0" />
+                        <TextArea fx:id="correctiveActionsArea" prefHeight="80.0" promptText="Mesures correctives..." wrapText="true" />
+                    </children>
+                </VBox>
+
+                <HBox alignment="CENTER_RIGHT" spacing="12.0">
+                    <children>
+                        <Button onAction="#handleCancel" prefHeight="35.0" prefWidth="100.0" style="-fx-background-color: white; -fx-border-color: #bdc3c7; -fx-border-radius: 4;" text="Annuler" />
+                        <Button defaultButton="true" onAction="#handleSubmit" prefHeight="35.0" prefWidth="200.0" style="-fx-background-color: #e74c3c; -fx-text-fill: white; -fx-font-weight: bold;" text="VALIDER" />
+                    </children>
+                </HBox>
+            </children>
+        </VBox>
+    </content>
+</ScrollPane>

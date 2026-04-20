@@ -1,0 +1,132 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.Font?>
+
+<BorderPane xmlns="http://javafx.com/javafx/8"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.giplait.inventory.presentation.controller.LabPendingAnalysisController"
+            style="-fx-background-color: #f5f5f5;">
+
+    <top>
+        <HBox alignment="CENTER_LEFT" style="-fx-background-color: #1a5276; -fx-padding: 15 25;">
+            <Label text="🧪 LABORATOIRE - ANALYSES LAIT CRU"
+                   style="-fx-font-size: 20px; -fx-font-weight: bold; -fx-text-fill: white;"/>
+            <Region HBox.hgrow="ALWAYS"/>
+            <Button text="🔄 Actualiser" onAction="#handleRefresh"
+                    style="-fx-background-color: #3498db; -fx-text-fill: white; -fx-cursor: hand"/>
+            <Button text="✕" onAction="#handleClose"
+                    style="-fx-background-color: #95a5a6; -fx-text-fill: white; -fx-margin: 0 0 0 10; -fx-cursor: hand"/>
+        </HBox>
+    </top>
+
+    <center>
+        <SplitPane dividerPositions="0.4" style="-fx-background-color: white;">
+
+            <!-- ==================== LEFT: PENDING RECEPTIONS ==================== -->
+            <VBox spacing="10" style="-fx-padding: 15; -fx-background-color: white;">
+                <Label text="📋 RÉCEPTIONS EN ATTENTE" style="-fx-font-size: 14px; -fx-font-weight: bold; -fx-text-fill: #2c3e50;"/>
+                <Label fx:id="pendingCountLabel" text="0 réception(s) en attente"
+                       style="-fx-font-size: 12px; -fx-text-fill: #e67e22;"/>
+
+                <TableView fx:id="pendingReceptionTable" VBox.vgrow="ALWAYS">
+                    <columns>
+                        <TableColumn fx:id="colReceptionNumber" text="N° Réception" prefWidth="130"/>
+                        <TableColumn fx:id="colDate" text="Date" prefWidth="130"/>
+                        <TableColumn fx:id="colSupplier" text="Fournisseur" prefWidth="160"/>
+                        <TableColumn fx:id="colVolume" text="Volume (L)" prefWidth="90"/>
+                        <TableColumn fx:id="colStatus" text="Statut" prefWidth="120"/>
+                        <TableColumn fx:id="colReceivedBy" text="Réceptionné par" prefWidth="130"/>
+                    </columns>
+                </TableView>
+            </VBox>
+
+            <!-- ==================== RIGHT: ANALYSIS FORM ==================== -->
+            <VBox spacing="15" style="-fx-padding: 20; -fx-background-color: white;">
+
+                <!-- Selected Reception Info -->
+                <VBox spacing="5" style="-fx-background-color: #ebf5fb; -fx-padding: 15; -fx-background-radius: 8; -fx-border-color: #3498db; -fx-border-radius: 8;">
+                    <Label fx:id="selectedReceptionLabel" text="Sélectionnez une réception"
+                           style="-fx-font-size: 16px; -fx-font-weight: bold; -fx-text-fill: #2c3e50;"/>
+                    <Label fx:id="receptionInfoLabel" text=""
+                           style="-fx-font-size: 12px; -fx-text-fill: #7f8c8d;"/>
+                </VBox>
+
+                <!-- Analysis Parameters -->
+                <Label text="📊 PARAMÈTRES D'ANALYSE" style="-fx-font-weight: bold; -fx-text-fill: #1a5276; -fx-font-size: 14px;"/>
+
+                <GridPane hgap="15" vgap="12">
+                    <columnConstraints>
+                        <ColumnConstraints minWidth="130"/>
+                        <ColumnConstraints hgrow="ALWAYS" maxWidth="120"/>
+                        <ColumnConstraints hgrow="ALWAYS"/>
+                    </columnConstraints>
+
+                    <Label text="Matière grasse (%):"/>
+                    <TextField fx:id="fatField" promptText="ex: 4.2" GridPane.columnIndex="1"/>
+                    <Label text="Norme: ≥ 3.5%" GridPane.columnIndex="2" style="-fx-text-fill: #7f8c8d; -fx-font-size: 11px;"/>
+
+                    <Label text="Protéines (%):" GridPane.rowIndex="1"/>
+                    <TextField fx:id="proteinField" promptText="ex: 3.3" GridPane.columnIndex="1" GridPane.rowIndex="1"/>
+                    <Label text="Norme: ≥ 3.0%" GridPane.columnIndex="2" GridPane.rowIndex="1" style="-fx-text-fill: #7f8c8d; -fx-font-size: 11px;"/>
+
+                    <Label text="Acidité (°D):" GridPane.rowIndex="2"/>
+                    <TextField fx:id="acidityField" promptText="ex: 16" GridPane.columnIndex="1" GridPane.rowIndex="2"/>
+                    <Label text="Norme: ≤ 18°D" GridPane.columnIndex="2" GridPane.rowIndex="2" style="-fx-text-fill: #7f8c8d; -fx-font-size: 11px;"/>
+
+                    <Label text="Densité:" GridPane.rowIndex="3"/>
+                    <TextField fx:id="densityField" promptText="ex: 1.032" GridPane.columnIndex="1" GridPane.rowIndex="3"/>
+                    <Label text="Norme: 1.028 - 1.034" GridPane.columnIndex="2" GridPane.rowIndex="3" style="-fx-text-fill: #7f8c8d; -fx-font-size: 11px;"/>
+
+                    <Label text="pH:" GridPane.rowIndex="4"/>
+                    <TextField fx:id="phField" promptText="ex: 6.7" GridPane.columnIndex="1" GridPane.rowIndex="4"/>
+                    <Label text="Norme: 6.6 - 6.8" GridPane.columnIndex="2" GridPane.rowIndex="4" style="-fx-text-fill: #7f8c8d; -fx-font-size: 11px;"/>
+
+                    <Label text="Antibiotiques:" GridPane.rowIndex="5"/>
+                    <CheckBox fx:id="antibioticsCheck" text="Présence détectée" GridPane.columnIndex="1" GridPane.rowIndex="5" GridPane.columnSpan="2"/>
+                </GridPane>
+
+                <!-- Compliance Check -->
+                <HBox spacing="15" alignment="CENTER_LEFT">
+                    <Button fx:id="checkComplianceButton" text="🔍 Vérifier la conformité" onAction="#handleCheckCompliance"
+                            style="-fx-background-color: #3498db; -fx-text-fill: white; -fx-font-weight: bold; -fx-padding: 10 20; -fx-cursor: hand"/>
+                    <Label fx:id="complianceLabel" text="En attente d'analyse"
+                           style="-fx-background-color: #95a5a6; -fx-text-fill: white; -fx-font-weight: bold; -fx-padding: 8 15; -fx-background-radius: 5;"/>
+                </HBox>
+
+                <!-- Rejection Reason -->
+                <VBox spacing="5">
+                    <Label text="Motif de rejet (si non conforme):" style="-fx-font-weight: bold;"/>
+                    <TextArea fx:id="rejectionReasonArea" promptText="Raison du rejet..." prefHeight="60" wrapText="true" disable="true"/>
+                </VBox>
+
+                <!-- Notes -->
+                <VBox spacing="5">
+                    <Label text="Notes / Observations:" style="-fx-font-weight: bold;"/>
+                    <TextArea fx:id="notesArea" promptText="Observations complémentaires..." prefHeight="60" wrapText="true"/>
+                </VBox>
+
+                <!-- Status Label -->
+                <Label fx:id="analysisStatusLabel" text="Sélectionnez une réception pour commencer"
+                       style="-fx-font-size: 12px; -fx-text-fill: #7f8c8d; -fx-font-style: italic;"/>
+
+                <!-- Action Buttons -->
+                <HBox spacing="10" alignment="CENTER_RIGHT">
+                    <Button fx:id="submitAnalysisButton" text="📝 Soumettre" onAction="#handleSubmitAnalysis" disable="true"
+                            style="-fx-background-color: #f39c12; -fx-text-fill: white; -fx-font-weight: bold; -fx-padding: 10 20; -fx-cursor: hand"/>
+                    <Button fx:id="validateAcceptButton" text="✅ Accepter" onAction="#handleValidateAccept" disable="true"
+                            style="-fx-background-color: #27ae60; -fx-text-fill: white; -fx-font-weight: bold; -fx-padding: 10 20; -fx-cursor: hand"/>
+                    <Button fx:id="validateRejectButton" text="❌ Refuser" onAction="#handleValidateReject" disable="true"
+                            style="-fx-background-color: #e74c3c; -fx-text-fill: white; -fx-font-weight: bold; -fx-padding: 10 20; -fx-cursor: hand"/>
+                    <Button fx:id="generateVoucherButton" text="📄 Générer Bon" onAction="#handleGenerateVoucher" disable="true"
+                            style="-fx-background-color: #8e44ad; -fx-text-fill: white; -fx-font-weight: bold; -fx-padding: 10 20; -fx-cursor: hand"/>
+                </HBox>
+
+            </VBox>
+
+        </SplitPane>
+    </center>
+
+</BorderPane>

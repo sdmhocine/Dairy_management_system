@@ -1,0 +1,267 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx/8"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.giplait.inventory.presentation.controller.EmployeeController"
+            style="-fx-background-color: #f5f5f5;">
+
+    <top>
+        <VBox spacing="0">
+            <HBox alignment="CENTER_LEFT" style="-fx-background-color: #1a365d; -fx-padding: 15 25;">
+                <Label text="👥 GESTION DU PERSONNEL"
+                       style="-fx-font-size: 22px; -fx-font-weight: bold; -fx-text-fill: white;"/>
+                <Region HBox.hgrow="ALWAYS"/>
+                <Label fx:id="dateTimeLabel" style="-fx-text-fill: #a0aec0; -fx-font-size: 14px; -fx-padding: 0 20 0 0;"/>
+                <Label fx:id="userLabel" style="-fx-text-fill: white; -fx-font-size: 14px; -fx-font-weight: bold;"/>
+            </HBox>
+
+            <!-- Stats Bar -->
+            <HBox spacing="0" style="-fx-background-color: #2d3748;">
+                <VBox alignment="CENTER" style="-fx-padding: 8 20; -fx-background-color: #3498db;" prefWidth="130">
+                    <Label text="TOTAL" style="-fx-text-fill: white; -fx-font-size: 11px;"/>
+                    <Label fx:id="totalEmployeesLabel" text="0" style="-fx-text-fill: white; -fx-font-size: 24px; -fx-font-weight: bold;"/>
+                </VBox>
+                <VBox alignment="CENTER" style="-fx-padding: 8 20;" prefWidth="130">
+                    <Label text="PRÉSENTS" style="-fx-text-fill: #a0aec0; -fx-font-size: 11px;"/>
+                    <Label fx:id="presentTodayLabel" text="0" style="-fx-text-fill: #68d391; -fx-font-size: 24px; -fx-font-weight: bold;"/>
+                </VBox>
+                <VBox alignment="CENTER" style="-fx-padding: 8 20;" prefWidth="130">
+                    <Label text="ABSENTS" style="-fx-text-fill: #a0aec0; -fx-font-size: 11px;"/>
+                    <Label fx:id="absentTodayLabel" text="0" style="-fx-text-fill: #fc8181; -fx-font-size: 24px; -fx-font-weight: bold;"/>
+                </VBox>
+                <VBox alignment="CENTER" style="-fx-padding: 8 20;" prefWidth="130">
+                    <Label text="EN CONGÉ" style="-fx-text-fill: #a0aec0; -fx-font-size: 11px;"/>
+                    <Label fx:id="onLeaveLabel" text="0" style="-fx-text-fill: #f6ad55; -fx-font-size: 24px; -fx-font-weight: bold;"/>
+                </VBox>
+                <VBox alignment="CENTER" style="-fx-padding: 8 20;" prefWidth="140">
+                    <Label text="HEURES SUP" style="-fx-text-fill: #a0aec0; -fx-font-size: 11px;"/>
+                    <Label fx:id="overtimeLabel" text="0h" style="-fx-text-fill: #fbbf24; -fx-font-size: 24px; -fx-font-weight: bold;"/>
+                </VBox>
+                <Region HBox.hgrow="ALWAYS"/>
+            </HBox>
+        </VBox>
+    </top>
+
+    <center>
+        <TabPane style="-fx-background-color: white;" tabClosingPolicy="UNAVAILABLE">
+
+            <!-- ==================== TAB 1: EMPLOYÉS ==================== -->
+            <Tab text="👥 EMPLOYÉS" closable="false">
+                <VBox spacing="10" style="-fx-padding: 15; -fx-background-color: white;">
+
+                    <HBox spacing="10">
+                        <Button fx:id="addEmployeeBtn" text="➕ Nouvel Employé" onAction="#handleAddEmployee"
+                                style="-fx-background-color: #27ae60; -fx-text-fill: white; -fx-font-weight: bold; -fx-padding: 10 20;"/>
+                        <TextField fx:id="searchField" promptText="🔍 Rechercher par nom, matricule..." HBox.hgrow="ALWAYS"/>
+                        <ComboBox fx:id="departmentFilter" promptText="Département" prefWidth="150"/>
+                        <Button text="🔄" onAction="#handleRefresh"
+                        style="-fx-cursor: hand;"/>
+                    </HBox>
+
+                    <TableView fx:id="employeeTable" VBox.vgrow="ALWAYS">
+                        <columns>
+                            <TableColumn fx:id="colMatricule" text="Matricule" prefWidth="100"/>
+                            <TableColumn fx:id="colFullName" text="Nom complet" prefWidth="200"/>
+                            <TableColumn fx:id="colDepartment" text="Département" prefWidth="140"/>
+                            <TableColumn fx:id="colPosition" text="Poste" prefWidth="150"/>
+                            <TableColumn fx:id="colShift" text="Shift" prefWidth="100"/>
+                            <TableColumn fx:id="colPhone" text="Téléphone" prefWidth="130"/>
+                            <TableColumn fx:id="colEmail" text="Email" prefWidth="200"/>
+                            <TableColumn fx:id="colStatus" text="Statut" prefWidth="100"/>
+                            <TableColumn fx:id="colActions" text="" prefWidth="80"/>
+                        </columns>
+                    </TableView>
+
+                </VBox>
+            </Tab>
+
+            <!-- ==================== TAB 2: PRÉSENCES ==================== -->
+            <Tab text="📅 PRÉSENCES" closable="false">
+                <VBox spacing="10" style="-fx-padding: 15; -fx-background-color: white;">
+
+                    <HBox spacing="10">
+                        <DatePicker fx:id="attendanceDatePicker"/>
+                        <ComboBox fx:id="attendanceDepartmentFilter" promptText="Département" prefWidth="150"/>
+                        <Button fx:id="markAllPresentBtn" text="✅ Marquer tous présents" onAction="#handleMarkAllPresent"
+                                style="-fx-background-color: #27ae60; -fx-text-fill: white;-fx-cursor: hand;"/>
+                        <Region HBox.hgrow="ALWAYS"/>
+                        <Button text="🔄" onAction="#handleRefreshAttendance"
+                        style="-fx-cursor: hand;"/>
+                    </HBox>
+
+                    <TableView fx:id="attendanceTable" VBox.vgrow="ALWAYS">
+                        <columns>
+                            <TableColumn fx:id="colAttMatricule" text="Matricule" prefWidth="100"/>
+                            <TableColumn fx:id="colAttName" text="Employé" prefWidth="200"/>
+                            <TableColumn fx:id="colAttDepartment" text="Département" prefWidth="140"/>
+                            <TableColumn fx:id="colAttShift" text="Shift" prefWidth="100"/>
+                            <TableColumn fx:id="colAttCheckIn" text="Entrée" prefWidth="100"/>
+                            <TableColumn fx:id="colAttCheckOut" text="Sortie" prefWidth="100"/>
+                            <TableColumn fx:id="colAttStatus" text="Statut" prefWidth="120"/>
+                            <TableColumn fx:id="colAttActions" text="" prefWidth="100"/>
+                        </columns>
+                    </TableView>
+
+                </VBox>
+            </Tab>
+
+            <!-- ==================== TAB 3: PLANNING SHIFTS ==================== -->
+            <Tab text="⏰ PLANNING" closable="false">
+                <VBox spacing="10" style="-fx-padding: 15; -fx-background-color: white;">
+
+                    <HBox spacing="10">
+                        <DatePicker fx:id="weekStartDatePicker" promptText="Semaine du..."/>
+                        <ComboBox fx:id="planningDepartmentFilter" promptText="Département" prefWidth="150"/>
+                        <Button fx:id="generatePlanningBtn" text="📋 Générer Planning" onAction="#handleGeneratePlanning"
+                                style="-fx-background-color: #3498db; -fx-text-fill: white;-fx-cursor: hand;"/>
+                        <Button fx:id="savePlanningBtn" text="💾 Enregistrer" onAction="#handleSavePlanning"
+                                style="-fx-background-color: #27ae60; -fx-text-fill: white;-fx-cursor: hand;"/>
+                    </HBox>
+
+                    <TableView fx:id="planningTable" VBox.vgrow="ALWAYS" editable="true">
+                        <columns>
+                            <TableColumn fx:id="colPlanEmployee" text="Employé" prefWidth="200"/>
+                            <TableColumn fx:id="colPlanMon" text="Lundi" prefWidth="90"/>
+                            <TableColumn fx:id="colPlanTue" text="Mardi" prefWidth="90"/>
+                            <TableColumn fx:id="colPlanWed" text="Mercredi" prefWidth="90"/>
+                            <TableColumn fx:id="colPlanThu" text="Jeudi" prefWidth="90"/>
+                            <TableColumn fx:id="colPlanFri" text="Vendredi" prefWidth="90"/>
+                            <TableColumn fx:id="colPlanSat" text="Samedi" prefWidth="90"/>
+                            <TableColumn fx:id="colPlanSun" text="Dimanche" prefWidth="90"/>
+                        </columns>
+                    </TableView>
+
+                </VBox>
+            </Tab>
+
+            <!-- ==================== TAB 4: CONGÉS & SOLDES ==================== -->
+            <Tab text="🏖️ CONGÉS" closable="false">
+                <VBox spacing="10" style="-fx-padding: 15; -fx-background-color: white;">
+
+                    <Label fx:id="pendingLeavesLabel" style="-fx-font-size: 14px; -fx-text-fill: #e67e22; -fx-font-weight: bold;"/>
+
+                    <SplitPane dividerPositions="0.6" orientation="VERTICAL" VBox.vgrow="ALWAYS">
+
+                        <!-- Leave Requests -->
+                        <VBox spacing="5">
+                            <Label text="Demandes de congé" style="-fx-font-weight: bold;"/>
+                            <TableView fx:id="leaveRequestsTable" VBox.vgrow="ALWAYS">
+                                <columns>
+                                    <TableColumn fx:id="colLeaveNumber" text="N° Demande" prefWidth="130"/>
+                                    <TableColumn fx:id="colLeaveEmployee" text="Employé" prefWidth="180"/>
+                                    <TableColumn fx:id="colLeaveType" text="Type" prefWidth="120"/>
+                                    <TableColumn fx:id="colLeavePeriod" text="Période" prefWidth="200"/>
+                                    <TableColumn fx:id="colLeaveDays" text="Jours" prefWidth="70"/>
+                                    <TableColumn fx:id="colLeaveStatus" text="Statut" prefWidth="120"/>
+                                    <TableColumn fx:id="colLeaveActions" text="" prefWidth="120"/>
+                                </columns>
+                            </TableView>
+                        </VBox>
+
+                        <!-- Leave Balances -->
+                        <VBox spacing="5">
+                            <Label text="Soldes de congés" style="-fx-font-weight: bold;"/>
+                            <TableView fx:id="leaveBalanceTable" VBox.vgrow="ALWAYS" prefHeight="150">
+                                <columns>
+                                    <TableColumn fx:id="colBalEmployee" text="Employé" prefWidth="200"/>
+                                    <TableColumn fx:id="colBalAnnualTotal" text="Total CP" prefWidth="90"/>
+                                    <TableColumn fx:id="colBalAnnualUsed" text="CP Utilisés" prefWidth="90"/>
+                                    <TableColumn fx:id="colBalAnnualRemaining" text="CP Restants" prefWidth="90"/>
+                                    <TableColumn fx:id="colBalSickTotal" text="Total Maladie" prefWidth="90"/>
+                                    <TableColumn fx:id="colBalSickUsed" text="Maladie Utilisés" prefWidth="90"/>
+                                    <TableColumn fx:id="colBalSickRemaining" text="Maladie Restants" prefWidth="90"/>
+                                </columns>
+                            </TableView>
+                        </VBox>
+
+                    </SplitPane>
+
+                </VBox>
+            </Tab>
+
+            <!-- ==================== TAB 5: HEURES SUPPLÉMENTAIRES ==================== -->
+            <Tab text="⏱️ HEURES SUP" closable="false">
+                <VBox spacing="10" style="-fx-padding: 15; -fx-background-color: white;">
+
+                    <HBox spacing="10">
+                        <Button fx:id="addOvertimeBtn" text="➕ Déclarer Heures Sup" onAction="#handleAddOvertime"
+                                style="-fx-background-color: #f39c12; -fx-text-fill: white; -fx-font-weight: bold; -fx-padding: 10 20;-fx-cursor: hand;"/>
+                        <Region HBox.hgrow="ALWAYS"/>
+                        <Label fx:id="overtimePendingLabel" style="-fx-text-fill: #e67e22; -fx-font-weight: bold;-fx-cursor: hand;"/>
+                    </HBox>
+
+                    <TableView fx:id="overtimeTable" VBox.vgrow="ALWAYS">
+                        <columns>
+                            <TableColumn fx:id="colOtEmployee" text="Employé" prefWidth="180"/>
+                            <TableColumn fx:id="colOtDate" text="Date" prefWidth="120"/>
+                            <TableColumn fx:id="colOtHours" text="Heures" prefWidth="90"/>
+                            <TableColumn fx:id="colOtRate" text="Taux" prefWidth="70"/>
+                            <TableColumn fx:id="colOtReason" text="Motif" prefWidth="200"/>
+                            <TableColumn fx:id="colOtStatus" text="Statut" prefWidth="120"/>
+                            <TableColumn fx:id="colOtActions" text="" prefWidth="120"/>
+                        </columns>
+                    </TableView>
+
+                </VBox>
+            </Tab>
+
+            <!-- ==================== TAB 6: FORMATIONS ==================== -->
+            <Tab text="📜 FORMATIONS" closable="false">
+                <VBox spacing="10" style="-fx-padding: 15; -fx-background-color: white;">
+
+                    <HBox spacing="10">
+                        <Button fx:id="addTrainingBtn" text="➕ Ajouter Formation" onAction="#handleAddTraining"
+                                style="-fx-background-color: #8e44ad; -fx-text-fill: white; -fx-font-weight: bold; -fx-padding: 10 20;"/>
+                        <Region HBox.hgrow="ALWAYS"/>
+                        <Label fx:id="expiringTrainingsLabel" style="-fx-text-fill: #e74c3c; -fx-font-weight: bold;"/>
+                    </HBox>
+
+                    <TableView fx:id="trainingTable" VBox.vgrow="ALWAYS">
+                        <columns>
+                            <TableColumn fx:id="colTrEmployee" text="Employé" prefWidth="180"/>
+                            <TableColumn fx:id="colTrName" text="Formation" prefWidth="200"/>
+                            <TableColumn fx:id="colTrType" text="Type" prefWidth="120"/>
+                            <TableColumn fx:id="colTrDate" text="Date" prefWidth="110"/>
+                            <TableColumn fx:id="colTrExpiry" text="Expiration" prefWidth="110"/>
+                            <TableColumn fx:id="colTrCertificate" text="Certificat" prefWidth="130"/>
+                            <TableColumn fx:id="colTrActions" text="" prefWidth="80"/>
+                        </columns>
+                    </TableView>
+
+                </VBox>
+            </Tab>
+
+            <!-- ==================== TAB 7: ACCIDENTS ==================== -->
+            <Tab text="🚑 ACCIDENTS" closable="false">
+                <VBox spacing="10" style="-fx-padding: 15; -fx-background-color: white;">
+
+                    <HBox spacing="10">
+                        <Button fx:id="reportAccidentBtn" text="🚨 Signaler Accident" onAction="#handleReportAccident"
+                                style="-fx-background-color: #e74c3c; -fx-text-fill: white; -fx-font-weight: bold; -fx-padding: 10 20;-fx-cursor: hand;"/>
+                        <Region HBox.hgrow="ALWAYS"/>
+                        <Label fx:id="openAccidentsLabel" style="-fx-text-fill: #e74c3c; -fx-font-weight: bold;"/>
+                    </HBox>
+
+                    <TableView fx:id="accidentTable" VBox.vgrow="ALWAYS">
+                        <columns>
+                            <TableColumn fx:id="colAccDate" text="Date" prefWidth="140"/>
+                            <TableColumn fx:id="colAccEmployee" text="Employé" prefWidth="180"/>
+                            <TableColumn fx:id="colAccLocation" text="Lieu" prefWidth="150"/>
+                            <TableColumn fx:id="colAccInjury" text="Blessure" prefWidth="120"/>
+                            <TableColumn fx:id="colAccDaysLost" text="Jours perdus" prefWidth="90"/>
+                            <TableColumn fx:id="colAccStatus" text="Statut" prefWidth="120"/>
+                            <TableColumn fx:id="colAccActions" text="" prefWidth="80"/>
+                        </columns>
+                    </TableView>
+
+                </VBox>
+            </Tab>
+
+        </TabPane>
+    </center>
+
+</BorderPane>

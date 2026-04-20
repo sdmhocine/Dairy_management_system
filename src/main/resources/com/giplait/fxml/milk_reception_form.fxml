@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox spacing="15" xmlns="http://javafx.com/javafx/8"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.giplait.inventory.presentation.controller.MilkReceptionFormController"
+      style="-fx-padding: 20; -fx-background-color: white;">
+
+    <Label text="🥛 Nouvelle Réception de Lait Cru" style="-fx-font-size: 18px; -fx-font-weight: bold; -fx-text-fill: #2c3e50;"/>
+
+    <Separator/>
+
+    <GridPane hgap="15" vgap="12">
+        <columnConstraints>
+            <ColumnConstraints minWidth="120" prefWidth="140"/>
+            <ColumnConstraints hgrow="ALWAYS"/>
+        </columnConstraints>
+
+        <Label text="Fournisseur :" style="-fx-font-weight: bold;"/>
+        <ComboBox fx:id="supplierCombo" maxWidth="Infinity" promptText="Sélectionner un fournisseur" GridPane.columnIndex="1"/>
+
+        <Label text="Véhicule :" GridPane.rowIndex="1" style="-fx-font-weight: bold;"/>
+        <TextField fx:id="vehiclePlateField" promptText="Plaque d'immatriculation" GridPane.columnIndex="1" GridPane.rowIndex="1"/>
+
+        <Label text="Chauffeur :" GridPane.rowIndex="2" style="-fx-font-weight: bold;"/>
+        <TextField fx:id="driverNameField" promptText="Nom du chauffeur" GridPane.columnIndex="1" GridPane.rowIndex="2"/>
+
+        <Label text="Volume déclaré (L) :" GridPane.rowIndex="3" style="-fx-font-weight: bold;"/>
+        <TextField fx:id="declaredVolumeField" promptText="Volume déclaré par le fournisseur" GridPane.columnIndex="1" GridPane.rowIndex="3"/>
+
+        <Label text="Volume mesuré (L) :" GridPane.rowIndex="4" style="-fx-font-weight: bold;"/>
+        <TextField fx:id="measuredVolumeField" promptText="Volume mesuré au pont-bascule" GridPane.columnIndex="1" GridPane.rowIndex="4"/>
+
+        <Label text="Température (°C) :" GridPane.rowIndex="5" style="-fx-font-weight: bold;"/>
+        <TextField fx:id="temperatureField" promptText="Température du lait" GridPane.columnIndex="1" GridPane.rowIndex="5"/>
+
+        <Label text="Notes :" GridPane.rowIndex="6" style="-fx-font-weight: bold;"/>
+        <TextArea fx:id="notesArea" prefHeight="80" promptText="Observations..." wrapText="true" GridPane.columnIndex="1" GridPane.rowIndex="6"/>
+    </GridPane>
+
+    <Label fx:id="errorLabel" style="-fx-text-fill: #e74c3c; -fx-font-size: 12px;" wrapText="true"/>
+
+    <Separator/>
+
+    <HBox spacing="15" alignment="CENTER_RIGHT">
+        <Button text="Annuler" onAction="#handleCancel" prefWidth="100"
+                style="-fx-background-color: #95a5a6; -fx-text-fill: white; -fx-cursor: hand;"/>
+        <Button text="Enregistrer" onAction="#handleSave" prefWidth="120"
+                style="-fx-background-color: #27ae60; -fx-text-fill: white; -fx-cursor: hand;"/>
+    </HBox>
+
+</VBox>

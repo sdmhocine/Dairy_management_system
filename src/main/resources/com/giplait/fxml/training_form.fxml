@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox spacing="15" xmlns="http://javafx.com/javafx/8"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.giplait.inventory.presentation.controller.TrainingFormController"
+      style="-fx-padding: 20; -fx-background-color: white; -fx-min-width: 550;">
+
+    <Label text="📜 DÉCLARATION DE FORMATION"
+           style="-fx-font-size: 18px; -fx-font-weight: bold; -fx-text-fill: #2c3e50;"/>
+
+    <Separator/>
+
+    <GridPane hgap="15" vgap="12">
+        <columnConstraints>
+            <ColumnConstraints minWidth="130"/>
+            <ColumnConstraints hgrow="ALWAYS"/>
+        </columnConstraints>
+
+        <Label text="Employé:" style="-fx-font-weight: bold;"/>
+        <ComboBox fx:id="employeeCombo" promptText="Sélectionner un employé" GridPane.columnIndex="1"/>
+
+        <Label text="Formation:" GridPane.rowIndex="1" style="-fx-font-weight: bold;"/>
+        <TextField fx:id="trainingNameField" promptText="Nom de la formation" GridPane.columnIndex="1" GridPane.rowIndex="1"/>
+
+        <Label text="Type:" GridPane.rowIndex="2" style="-fx-font-weight: bold;"/>
+        <ComboBox fx:id="trainingTypeCombo" promptText="Type de formation" GridPane.columnIndex="1" GridPane.rowIndex="2"/>
+
+        <Label text="Date de formation:" GridPane.rowIndex="3" style="-fx-font-weight: bold;"/>
+        <DatePicker fx:id="trainingDatePicker" GridPane.columnIndex="1" GridPane.rowIndex="3" value="${java.time.LocalDate.now()}"/>
+
+        <Label text="Date d'expiration:" GridPane.rowIndex="4" style="-fx-font-weight: bold;"/>
+        <DatePicker fx:id="expiryDatePicker" promptText="Optionnel" GridPane.columnIndex="1" GridPane.rowIndex="4"/>
+
+        <Label text="N° Certificat:" GridPane.rowIndex="5" style="-fx-font-weight: bold;"/>
+        <TextField fx:id="certificateField" promptText="Numéro de certificat" GridPane.columnIndex="1" GridPane.rowIndex="5"/>
+
+        <Label text="Organisme:" GridPane.rowIndex="6" style="-fx-font-weight: bold;"/>
+        <TextField fx:id="providerField" promptText="Organisme de formation" GridPane.columnIndex="1" GridPane.rowIndex="6"/>
+
+        <Label text="Notes:" GridPane.rowIndex="7" style="-fx-font-weight: bold;"/>
+        <TextArea fx:id="notesArea" promptText="Observations..." prefHeight="60" wrapText="true"
+                  GridPane.columnIndex="1" GridPane.rowIndex="7"/>
+    </GridPane>
+
+    <Label fx:id="errorLabel" style="-fx-text-fill: #e74c3c;" visible="false"/>
+
+    <Separator/>
+
+    <HBox spacing="15" alignment="CENTER_RIGHT">
+        <Button text="Annuler" onAction="#handleCancel" prefWidth="100"
+                style="-fx-background-color: #95a5a6; -fx-text-fill: white;"/>
+        <Button text="✅ Enregistrer" onAction="#handleSave" prefWidth="120" defaultButton="true"
+                style="-fx-background-color: #8e44ad; -fx-text-fill: white; -fx-font-weight: bold;"/>
+    </HBox>
+
+</VBox>

@@ -1,0 +1,123 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.Font?>
+
+<VBox spacing="15" xmlns="http://javafx.com/javafx/8"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.giplait.inventory.presentation.controller.GoodsReceptionFormController"
+      style="-fx-padding: 20; -fx-background-color: white; -fx-min-width: 800; -fx-min-height: 700;">
+
+    <!-- Header -->
+    <HBox alignment="CENTER_LEFT" spacing="10">
+        <Label text="📦" style="-fx-font-size: 32px;"/>
+        <VBox spacing="3">
+            <Label text="Nouvelle Réception de Marchandises"
+                   style="-fx-font-size: 20px; -fx-font-weight: bold; -fx-text-fill: #2c3e50;"/>
+            <Label text="Enregistrer une réception d'emballages, ingrédients ou pièces"
+                   style="-fx-font-size: 12px; -fx-text-fill: #7f8c8d;"/>
+        </VBox>
+    </HBox>
+
+    <Separator/>
+
+    <!-- Header Information -->
+    <Label text="📋 INFORMATIONS GÉNÉRALES" style="-fx-font-weight: bold; -fx-text-fill: #1a5276; -fx-font-size: 14px;"/>
+
+    <GridPane hgap="15" vgap="12">
+        <columnConstraints>
+            <ColumnConstraints minWidth="120"/>
+            <ColumnConstraints hgrow="ALWAYS"/>
+            <ColumnConstraints minWidth="120"/>
+            <ColumnConstraints hgrow="ALWAYS"/>
+        </columnConstraints>
+
+        <Label text="Fournisseur *:" style="-fx-font-weight: bold;"/>
+        <ComboBox fx:id="supplierCombo" promptText="Sélectionner un fournisseur" GridPane.columnIndex="1"/>
+
+        <Label text="Type de réception *:" GridPane.columnIndex="2" style="-fx-font-weight: bold;"/>
+        <ComboBox fx:id="receptionTypeCombo" promptText="Type de marchandise" GridPane.columnIndex="3"/>
+
+        <Label text="N° BL Fournisseur:" GridPane.rowIndex="1" style="-fx-font-weight: bold;"/>
+        <TextField fx:id="deliveryNoteField" promptText="Bon de livraison" GridPane.columnIndex="1" GridPane.rowIndex="1"/>
+
+        <Label text="N° Facture:" GridPane.columnIndex="2" GridPane.rowIndex="1" style="-fx-font-weight: bold;"/>
+        <TextField fx:id="invoiceField" promptText="Numéro de facture" GridPane.columnIndex="3" GridPane.rowIndex="1"/>
+
+        <Label text="Véhicule:" GridPane.rowIndex="2" style="-fx-font-weight: bold;"/>
+        <TextField fx:id="vehiclePlateField" promptText="Plaque d'immatriculation" GridPane.columnIndex="1" GridPane.rowIndex="2"/>
+
+        <Label text="Chauffeur:" GridPane.columnIndex="2" GridPane.rowIndex="2" style="-fx-font-weight: bold;"/>
+        <TextField fx:id="driverNameField" promptText="Nom du chauffeur" GridPane.columnIndex="3" GridPane.rowIndex="2"/>
+
+        <Label text="Certificat:" GridPane.rowIndex="3" style="-fx-font-weight: bold;"/>
+        <HBox spacing="10" GridPane.columnIndex="1" GridPane.rowIndex="3" GridPane.columnSpan="3">
+            <CheckBox fx:id="certificateCheck" text="Certificat d'analyse/conformité"/>
+            <TextField fx:id="certificateNumberField" promptText="N° Certificat" disable="true" HBox.hgrow="ALWAYS"/>
+        </HBox>
+    </GridPane>
+
+    <Separator/>
+
+    <!-- Articles Section -->
+    <Label text="📦 ARTICLES REÇUS" style="-fx-font-weight: bold; -fx-text-fill: #1a5276; -fx-font-size: 14px;"/>
+
+    <TableView fx:id="linesTable" VBox.vgrow="ALWAYS" prefHeight="200">
+        <columns>
+            <TableColumn fx:id="colSku" text="SKU" prefWidth="120"/>
+            <TableColumn fx:id="colName" text="Produit" prefWidth="220"/>
+            <TableColumn fx:id="colCategory" text="Catégorie" prefWidth="130"/>
+            <TableColumn fx:id="colQuantity" text="Quantité" prefWidth="100"/>
+            <TableColumn fx:id="colUnit" text="Unité" prefWidth="70"/>
+            <TableColumn fx:id="colBatch" text="Lot" prefWidth="120"/>
+        </columns>
+    </TableView>
+
+    <!-- Add Article Form -->
+    <GridPane hgap="10" vgap="10" style="-fx-background-color: #f8f9fa; -fx-padding: 15; -fx-background-radius: 8;">
+        <columnConstraints>
+            <ColumnConstraints percentWidth="15"/>
+            <ColumnConstraints percentWidth="25"/>
+            <ColumnConstraints percentWidth="15"/>
+            <ColumnConstraints percentWidth="10"/>
+            <ColumnConstraints percentWidth="10"/>
+            <ColumnConstraints percentWidth="15"/>
+            <ColumnConstraints percentWidth="10"/>
+        </columnConstraints>
+
+        <TextField fx:id="skuField" promptText="SKU"/>
+        <TextField fx:id="nameField" promptText="Nom produit" GridPane.columnIndex="1"/>
+        <ComboBox fx:id="categoryCombo" promptText="Catégorie" GridPane.columnIndex="2"/>
+        <TextField fx:id="quantityField" promptText="Qté" GridPane.columnIndex="3"/>
+        <ComboBox fx:id="unitCombo" promptText="Unité" GridPane.columnIndex="4"/>
+        <TextField fx:id="batchField" promptText="Lot" GridPane.columnIndex="5"/>
+        <Button fx:id="addLineButton" text="➕ Ajouter" onAction="#handleAddLine" GridPane.columnIndex="6"
+                style="-fx-background-color: #3498db; -fx-text-fill: white; -fx-font-weight: bold;"/>
+
+        <DatePicker fx:id="expiryPicker" promptText="Date expiration" GridPane.columnIndex="1" GridPane.rowIndex="1"/>
+        <ComboBox fx:id="conditionCombo" promptText="État" GridPane.columnIndex="2" GridPane.rowIndex="1"/>
+        <TextField fx:id="unitPriceField" promptText="Prix unitaire" GridPane.columnIndex="3" GridPane.rowIndex="1"/>
+        <Button fx:id="removeLineButton" text="🗑️ Retirer" onAction="#handleRemoveLine" disable="true" GridPane.columnIndex="6" GridPane.rowIndex="1"
+                style="-fx-background-color: #e74c3c; -fx-text-fill: white;"/>
+    </GridPane>
+
+    <!-- Notes -->
+    <Label text="Notes / Observations:" style="-fx-font-weight: bold;"/>
+    <TextArea fx:id="notesArea" promptText="Notes supplémentaires..." prefHeight="60" wrapText="true"/>
+
+    <!-- Error Label -->
+    <Label fx:id="errorLabel" style="-fx-text-fill: #e74c3c;" visible="false"/>
+
+    <Separator/>
+
+    <!-- Action Buttons -->
+    <HBox spacing="15" alignment="CENTER_RIGHT">
+        <Button text="Annuler" onAction="#handleCancel" prefWidth="100"
+                style="-fx-background-color: #95a5a6; -fx-text-fill: white; -fx-font-weight: bold; -fx-padding: 10;"/>
+        <Button text="💾 Enregistrer la Réception" onAction="#handleSave" prefWidth="200" defaultButton="true"
+                style="-fx-background-color: #27ae60; -fx-text-fill: white; -fx-font-weight: bold; -fx-padding: 10;"/>
+    </HBox>
+
+</VBox>

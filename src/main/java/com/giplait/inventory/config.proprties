@@ -1,0 +1,6 @@
+# Configuration de l'application
+app.name=GIPLAIT Saïda
+app.version=1.0
+db.url=jdbc:mysql://localhost:3306/giplait_saida
+db.user=root
+db.password=

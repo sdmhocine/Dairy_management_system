@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox spacing="10" xmlns="http://javafx.com/javafx/8"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.giplait.inventory.presentation.controller.SupplyRequestListController"
+      style="-fx-padding: 15; -fx-background-color: white;">
+
+    <Label text="📝 Demandes d'Approvisionnement"
+           style="-fx-font-size: 18px; -fx-font-weight: bold; -fx-text-fill: #2c3e50;"/>
+
+    <Label fx:id="infoLabel" text="Chargement..." style="-fx-font-size: 12px;"/>
+
+    <SplitPane dividerPositions="0.5" orientation="VERTICAL" VBox.vgrow="ALWAYS">
+
+        <VBox spacing="5">
+            <Label text="Demandes en attente" style="-fx-font-weight: bold;"/>
+            <TableView fx:id="requestsTable" VBox.vgrow="ALWAYS">
+                <columns>
+                    <TableColumn fx:id="colRequestNumber" text="N° Demande" prefWidth="140"/>
+                    <TableColumn fx:id="colDate" text="Date" prefWidth="140"/>
+                    <TableColumn fx:id="colLine" text="Ligne" prefWidth="160"/>
+                    <TableColumn fx:id="colItems" text="Articles" prefWidth="80"/>
+                    <TableColumn fx:id="colStatus" text="Statut" prefWidth="120"/>
+                </columns>
+            </TableView>
+        </VBox>
+
+        <VBox spacing="10" style="-fx-padding: 10 0 0 0;">
+            <Label text="Articles demandés" style="-fx-font-weight: bold;"/>
+            <TableView fx:id="detailsTable" VBox.vgrow="ALWAYS" prefHeight="150">
+                <columns>
+                    <TableColumn fx:id="colMaterial" text="Matière première" prefWidth="250"/>
+                    <TableColumn fx:id="colRequested" text="Qté demandée" prefWidth="100"/>
+                    <TableColumn fx:id="colDelivered" text="Qté livrée" prefWidth="100"/>
+                    <TableColumn fx:id="colStock" text="Stock dispo" prefWidth="100"/>
+                </columns>
+            </TableView>
+
+            <HBox spacing="15" alignment="CENTER_RIGHT">
+                <Button fx:id="rejectButton" text="❌ Refuser" onAction="#handleReject" disable="true"
+                        style="-fx-background-color: #e74c3c; -fx-text-fill: white; -fx-padding: 10 20;"/>
+                <Button fx:id="validateButton" text="✅ Valider" onAction="#handleValidate" disable="true"
+                        style="-fx-background-color: #27ae60; -fx-text-fill: white; -fx-padding: 10 20;"/>
+                <Button fx:id="deliverButton" text="📦 Livrer" onAction="#handleDeliver" disable="true"
+                        style="-fx-background-color: #3498db; -fx-text-fill: white; -fx-padding: 10 20;"/>
+            </HBox>
+        </VBox>
+
+    </SplitPane>
+
+</VBox>

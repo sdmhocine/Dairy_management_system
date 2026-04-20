@@ -1,0 +1,134 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx/8"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.giplait.inventory.presentation.controller.AchatController"
+            style="-fx-background-color: #f7fafc;">
+
+    <top>
+        <VBox>
+            <HBox alignment="CENTER_LEFT" spacing="15"
+                  style="-fx-background-color: #1a365d; -fx-padding: 15 20;">
+                <Label text="🛒 SERVICE ACHATS - Gestion des Demandes"
+                       style="-fx-font-size: 18px; -fx-font-weight: bold; -fx-text-fill: white;"/>
+                <Region HBox.hgrow="ALWAYS"/>
+                <Label fx:id="pendingBadge"
+                       style="-fx-background-color: #c05621; -fx-text-fill: white; -fx-font-weight: bold; -fx-padding: 4 12; -fx-background-radius: 20;"
+                       text="0 EN ATTENTE"/>
+            </HBox>
+
+            <!-- KPI Cards -->
+            <HBox spacing="15" style="-fx-background-color: white; -fx-padding: 15 20; -fx-border-color: #e2e8f0; -fx-border-width: 0 0 1 0;">
+                <VBox style="-fx-background-color: #ebf8ff; -fx-padding: 12 20; -fx-background-radius: 8; -fx-border-color: #bee3f8; -fx-border-radius: 8;" prefWidth="200">
+                    <Label text="À étudier (Achat)" style="-fx-font-size: 11px; -fx-text-fill: #2b6cb0; -fx-font-weight: bold;"/>
+                    <Label fx:id="pendingAchatLabel" text="0" style="-fx-font-size: 28px; -fx-font-weight: bold; -fx-text-fill: #2b6cb0;"/>
+                </VBox>
+                <VBox style="-fx-background-color: #faf5ff; -fx-padding: 12 20; -fx-background-radius: 8; -fx-border-color: #e9d8fd; -fx-border-radius: 8;" prefWidth="200">
+                    <Label text="En attente Compta" style="-fx-font-size: 11px; -fx-text-fill: #6b46c1; -fx-font-weight: bold;"/>
+                    <Label fx:id="pendingComptaLabel" text="0" style="-fx-font-size: 28px; -fx-font-weight: bold; -fx-text-fill: #6b46c1;"/>
+                </VBox>
+                <VBox style="-fx-background-color: #f0fff4; -fx-padding: 12 20; -fx-background-radius: 8; -fx-border-color: #c6f6d5; -fx-border-radius: 8;" prefWidth="200">
+                    <Label text="Validées (Prêtes)" style="-fx-font-size: 11px; -fx-text-fill: #276749; -fx-font-weight: bold;"/>
+                    <Label fx:id="validatedLabel" text="0" style="-fx-font-size: 28px; -fx-font-weight: bold; -fx-text-fill: #276749;"/>
+                </VBox>
+                <Region HBox.hgrow="ALWAYS"/>
+            </HBox>
+        </VBox>
+    </top>
+
+    <center>
+        <SplitPane dividerPositions="0.5" orientation="VERTICAL" style="-fx-background-color: #f7fafc; -fx-padding: 0;">
+
+            <!-- TOP: Requests to Study -->
+            <VBox spacing="0" style="-fx-background-color: white;">
+                <HBox alignment="CENTER_LEFT" spacing="10"
+                      style="-fx-background-color: #edf2f7; -fx-padding: 10 20; -fx-border-color: #e2e8f0; -fx-border-width: 0 0 1 0;">
+                    <Label text="📋 Demandes à étudier (Allocation fournisseur)"
+                           style="-fx-font-size: 14px; -fx-font-weight: bold; -fx-text-fill: #2d3748;"/>
+                    <Region HBox.hgrow="ALWAYS"/>
+                    <Button text="🔄" onAction="#handleRefresh"/>
+                </HBox>
+
+                <TableView fx:id="requestsTable" VBox.vgrow="ALWAYS">
+                    <columns>
+                        <TableColumn fx:id="colRequestNumber" text="N° Demande" prefWidth="150"/>
+                        <TableColumn fx:id="colDate" text="Date" prefWidth="140"/>
+                        <TableColumn fx:id="colUrgency" text="Urgence" prefWidth="100"/>
+                        <TableColumn fx:id="colItems" text="Articles" prefWidth="80"/>
+                        <TableColumn fx:id="colTotal" text="Total estimé (DA)" prefWidth="140"/>
+                        <TableColumn fx:id="colStatus" text="Statut" prefWidth="150"/>
+                        <TableColumn fx:id="colRequestedBy" text="Demandé par" prefWidth="150"/>
+                    </columns>
+                </TableView>
+            </VBox>
+
+            <!-- BOTTOM: Details and Supplier Allocation -->
+            <VBox spacing="0" style="-fx-background-color: white;">
+                <HBox alignment="CENTER_LEFT" spacing="10"
+                      style="-fx-background-color: #edf2f7; -fx-padding: 10 20; -fx-border-color: #e2e8f0; -fx-border-width: 1 0 1 0;">
+                    <Label text="📊 Détail des articles et Allocation fournisseur"
+                           style="-fx-font-size: 14px; -fx-font-weight: bold; -fx-text-fill: #2d3748;"/>
+                </HBox>
+
+                <!-- Articles Table -->
+                <TableView fx:id="detailsTable" prefHeight="150">
+                    <columns>
+                        <TableColumn fx:id="colMaterial" text="Matière Première" prefWidth="250"/>
+                        <TableColumn fx:id="colQuantity" text="Quantité" prefWidth="120"/>
+                        <TableColumn fx:id="colUnit" text="Unité" prefWidth="80"/>
+                        <TableColumn fx:id="colEstimatedPrice" text="Prix estimé (DA)" prefWidth="130"/>
+                        <TableColumn fx:id="colLineTotal" text="Total (DA)" prefWidth="130"/>
+                    </columns>
+                </TableView>
+
+                <!-- Supplier Allocation Panel -->
+                <VBox spacing="10" style="-fx-padding: 15 20; -fx-background-color: #f7fafc;">
+                    <Label text="🏭 Allocation Fournisseur" style="-fx-font-weight: bold; -fx-text-fill: #1a365d; -fx-font-size: 13px;"/>
+
+                    <GridPane hgap="15" vgap="10">
+                        <Label text="Fournisseur:" style="-fx-font-weight: bold;"/>
+                        <ComboBox fx:id="supplierCombo" GridPane.columnIndex="1" prefWidth="300" promptText="Sélectionner un fournisseur"/>
+                        <Button fx:id="viewSupplierBtn" text="📋 Voir détails" GridPane.columnIndex="2" onAction="#handleViewSupplier"/>
+
+                        <Label text="Prix unitaire négocié:" GridPane.rowIndex="1" style="-fx-font-weight: bold;"/>
+                        <TextField fx:id="negotiatedPriceField" GridPane.columnIndex="1" GridPane.rowIndex="1" prefWidth="150" promptText="0.00"/>
+                        <Label text="DA" GridPane.columnIndex="2" GridPane.rowIndex="1"/>
+
+                        <Label text="Délai de livraison:" GridPane.rowIndex="2" style="-fx-font-weight: bold;"/>
+                        <TextField fx:id="deliveryDaysField" GridPane.columnIndex="1" GridPane.rowIndex="2" prefWidth="100" promptText="7"/>
+                        <Label text="jours" GridPane.columnIndex="2" GridPane.rowIndex="2"/>
+                    </GridPane>
+
+                    <Label text="Notes / Commentaires:" style="-fx-font-weight: bold;"/>
+                    <TextArea fx:id="notesArea" prefHeight="50" promptText="Notes sur la négociation, conditions..."/>
+
+                    <HBox spacing="15" alignment="CENTER_RIGHT">
+                        <Label fx:id="errorLabel" style="-fx-text-fill: #9b2c2c;" visible="false"/>
+                        <Button fx:id="rejectButton" text="❌ REFUSER LA DEMANDE" onAction="#handleReject" disable="true"
+                                style="-fx-background-color: #9b2c2c; -fx-text-fill: white; -fx-font-weight: bold; -fx-padding: 10 20;"/>
+                        <Button fx:id="studyButton" text="📝 ÉTUDIER ET TRANSMETTRE" onAction="#handleStudyAndSubmit" disable="true"
+                                style="-fx-background-color: #2b6cb0; -fx-text-fill: white; -fx-font-weight: bold; -fx-padding: 10 20;"/>
+                        <Button fx:id="createOrderButton" text="📦 CRÉER BON DE COMMANDE" onAction="#handleCreateOrder" disable="true"
+                                style="-fx-background-color: #276749; -fx-text-fill: white; -fx-font-weight: bold; -fx-padding: 10 20;"/>
+                    </HBox>
+                </VBox>
+            </VBox>
+
+        </SplitPane>
+    </center>
+
+    <bottom>
+        <HBox alignment="CENTER_LEFT" spacing="20"
+              style="-fx-background-color: #1a365d; -fx-padding: 8 20;">
+            <Label fx:id="userLabel" style="-fx-font-size: 11px; -fx-text-fill: #a0aec0;"/>
+            <Region HBox.hgrow="ALWAYS"/>
+            <Label text="Flux: SMP → Achat (Étude/Allocation) → Comptabilité → Achat (Commande)"
+                   style="-fx-font-size: 11px; -fx-text-fill: #63b3ed;"/>
+        </HBox>
+    </bottom>
+
+</BorderPane>

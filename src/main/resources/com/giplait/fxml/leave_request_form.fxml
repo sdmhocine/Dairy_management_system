@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox spacing="15" xmlns="http://javafx.com/javafx/8"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.giplait.inventory.presentation.controller.LeaveRequestController"
+      style="-fx-padding: 20; -fx-background-color: white; -fx-min-width: 500;">
+
+    <Label text="🏖️ DEMANDE DE CONGÉ"
+           style="-fx-font-size: 18px; -fx-font-weight: bold; -fx-text-fill: #2c3e50;"/>
+
+    <Separator/>
+
+    <GridPane hgap="15" vgap="12">
+        <columnConstraints>
+            <ColumnConstraints minWidth="120"/>
+            <ColumnConstraints hgrow="ALWAYS"/>
+        </columnConstraints>
+
+        <Label text="Employé:" style="-fx-font-weight: bold;"/>
+        <ComboBox fx:id="employeeCombo" promptText="Sélectionner un employé" GridPane.columnIndex="1"/>
+
+        <Label text="Type de congé:" GridPane.rowIndex="1" style="-fx-font-weight: bold;"/>
+        <ComboBox fx:id="leaveTypeCombo" promptText="Type de congé" GridPane.columnIndex="1" GridPane.rowIndex="1"/>
+
+        <Label text="Date début:" GridPane.rowIndex="2" style="-fx-font-weight: bold;"/>
+        <DatePicker fx:id="startDatePicker" GridPane.columnIndex="1" GridPane.rowIndex="2"/>
+
+        <Label text="Date fin:" GridPane.rowIndex="3" style="-fx-font-weight: bold;"/>
+        <DatePicker fx:id="endDatePicker" GridPane.columnIndex="1" GridPane.rowIndex="3"/>
+
+        <Label text="Nombre de jours:" GridPane.rowIndex="4" style="-fx-font-weight: bold;"/>
+        <Label fx:id="daysLabel" text="0" GridPane.columnIndex="1" GridPane.rowIndex="4" style="-fx-font-weight: bold; -fx-text-fill: #3498db;"/>
+
+        <Label text="Solde disponible:" GridPane.rowIndex="5" style="-fx-font-weight: bold;"/>
+        <Label fx:id="balanceLabel" text="30.0 jours" GridPane.columnIndex="1" GridPane.rowIndex="5" style="-fx-text-fill: #27ae60;"/>
+
+        <Label text="Motif:" GridPane.rowIndex="6" style="-fx-font-weight: bold;"/>
+        <TextArea fx:id="reasonArea" promptText="Motif de la demande..." prefHeight="80" wrapText="true"
+                  GridPane.columnIndex="1" GridPane.rowIndex="6"/>
+    </GridPane>
+
+    <Label fx:id="errorLabel" style="-fx-text-fill: #e74c3c;" visible="false"/>
+
+    <Separator/>
+
+    <HBox spacing="15" alignment="CENTER_RIGHT">
+        <Button text="Annuler" onAction="#handleCancel" prefWidth="100"
+                style="-fx-background-color: #95a5a6; -fx-text-fill: white;"/>
+        <Button text="✅ Soumettre la demande" onAction="#handleSubmit" prefWidth="180" defaultButton="true"
+                style="-fx-background-color: #27ae60; -fx-text-fill: white; -fx-font-weight: bold;"/>
+    </HBox>
+
+</VBox>

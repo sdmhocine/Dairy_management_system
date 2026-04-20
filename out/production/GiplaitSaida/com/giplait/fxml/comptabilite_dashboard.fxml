@@ -1,0 +1,207 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx/8"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.giplait.inventory.presentation.controller.ComptabiliteController"
+            style="-fx-background-color: #f5f5f5;">
+
+    <top>
+        <VBox spacing="0">
+            <HBox alignment="CENTER_LEFT" style="-fx-background-color: #1a5276; -fx-padding: 15 25;">
+                <Label text="💰 COMPTABILITÉ - Validation Financière"
+                       style="-fx-font-size: 22px; -fx-font-weight: bold; -fx-text-fill: white;"/>
+                <Region HBox.hgrow="ALWAYS"/>
+                <Label fx:id="userLabel" style="-fx-text-fill: #aed6f1; -fx-font-size: 14px;"/>
+            </HBox>
+
+            <!-- Stats Bar -->
+            <HBox spacing="0" style="-fx-background-color: #34495e;">
+                <VBox alignment="CENTER" style="-fx-padding: 8 25; -fx-background-color: #e67e22;" prefWidth="150">
+                    <Label text="EN ATTENTE" style="-fx-text-fill: white; -fx-font-size: 11px;"/>
+                    <Label fx:id="pendingLabel" text="0" style="-fx-text-fill: white; -fx-font-size: 28px; -fx-font-weight: bold;"/>
+                </VBox>
+                <VBox alignment="CENTER" style="-fx-padding: 8 25;" prefWidth="150">
+                    <Label text="VALIDÉES" style="-fx-text-fill: #bdc3c7; -fx-font-size: 11px;"/>
+                    <Label fx:id="validatedLabel" text="0" style="-fx-text-fill: #2ecc71; -fx-font-size: 28px; -fx-font-weight: bold;"/>
+                </VBox>
+                <VBox alignment="CENTER" style="-fx-padding: 8 25;" prefWidth="150">
+                    <Label text="REFUSÉES" style="-fx-text-fill: #bdc3c7; -fx-font-size: 11px;"/>
+                    <Label fx:id="rejectedLabel" text="0" style="-fx-text-fill: #e74c3c; -fx-font-size: 28px; -fx-font-weight: bold;"/>
+                </VBox>
+                <Region HBox.hgrow="ALWAYS"/>
+                <VBox alignment="CENTER_RIGHT" style="-fx-padding: 8 20;">
+                    <Label text="Budget mensuel" style="-fx-text-fill: #bdc3c7; -fx-font-size: 11px;"/>
+                    <Label fx:id="budgetLabel" text="5,000,000 DA" style="-fx-text-fill: #f39c12; -fx-font-size: 18px; -fx-font-weight: bold;"/>
+                </VBox>
+            </HBox>
+        </VBox>
+    </top>
+
+    <center>
+        <TabPane style="-fx-background-color: white;" tabClosingPolicy="UNAVAILABLE">
+
+            <!-- ==================== TAB 1: VALIDATION ==================== -->
+            <Tab text="✅ VALIDATION" closable="false">
+                <SplitPane dividerPositions="0.55" orientation="VERTICAL">
+
+                    <!-- Requests List -->
+                    <VBox spacing="10" style="-fx-padding: 15; -fx-background-color: white;">
+                        <Label text="📋 Demandes d'Achat en attente de validation financière"
+                               style="-fx-font-size: 14px; -fx-font-weight: bold; -fx-text-fill: #2c3e50;"/>
+
+                        <TableView fx:id="requestsTable" VBox.vgrow="ALWAYS">
+                            <columns>
+                                <TableColumn fx:id="colRequestNumber" text="N° Demande" prefWidth="150"/>
+                                <TableColumn fx:id="colRequestDate" text="Date" prefWidth="140"/>
+                                <TableColumn fx:id="colUrgency" text="Urgence" prefWidth="100"/>
+                                <TableColumn fx:id="colRequestedBy" text="Demandé par" prefWidth="150"/>
+                                <TableColumn fx:id="colItems" text="Articles" prefWidth="80"/>
+                                <TableColumn fx:id="colTotalAmount" text="Total (DA)" prefWidth="140"/>
+                                <TableColumn fx:id="colStatus" text="Statut" prefWidth="150"/>
+                            </columns>
+                        </TableView>
+                    </VBox>
+
+                    <!-- Details and Validation -->
+                    <VBox spacing="10" style="-fx-padding: 15; -fx-background-color: white; -fx-border-color: #e0e0e0; -fx-border-width: 1 0 0 0;">
+                        <Label text="📊 Détail de la demande" style="-fx-font-size: 14px; -fx-font-weight: bold; -fx-text-fill: #2c3e50;"/>
+
+                        <TableView fx:id="itemsTable" VBox.vgrow="ALWAYS" prefHeight="150">
+                            <columns>
+                                <TableColumn fx:id="colMaterial" text="Matière première" prefWidth="300"/>
+                                <TableColumn fx:id="colQuantity" text="Quantité" prefWidth="120"/>
+                                <TableColumn fx:id="colUnit" text="Unité" prefWidth="80"/>
+                                <TableColumn fx:id="colEstimatedPrice" text="Prix unitaire (DA)" prefWidth="140"/>
+                                <TableColumn fx:id="colLineTotal" text="Total (DA)" prefWidth="140"/>
+                            </columns>
+                        </TableView>
+
+                        <!-- Budget Info -->
+                        <GridPane hgap="15" vgap="10" style="-fx-padding: 10; -fx-background-color: #f8f9fa; -fx-background-radius: 8;">
+                            <Label text="Total HT:" GridPane.columnIndex="0" style="-fx-font-weight: bold;"/>
+                            <Label fx:id="totalHTLabel" text="0.00 DA" GridPane.columnIndex="1"/>
+                            <Label text="TVA (19%):" GridPane.columnIndex="2" style="-fx-font-weight: bold;"/>
+                            <Label fx:id="tvaLabel" text="0.00 DA" GridPane.columnIndex="3"/>
+                            <Label text="Total TTC:" GridPane.columnIndex="4" style="-fx-font-weight: bold; -fx-font-size: 14px;"/>
+                            <Label fx:id="totalTTCLabel" text="0.00 DA" GridPane.columnIndex="5" style="-fx-font-weight: bold; -fx-font-size: 14px; -fx-text-fill: #1a5276;"/>
+                            <Label text="Budget restant:" GridPane.rowIndex="1" GridPane.columnIndex="0" style="-fx-font-weight: bold;"/>
+                            <Label fx:id="remainingBudgetLabel" text="5,000,000 DA" GridPane.rowIndex="1" GridPane.columnIndex="1" style="-fx-text-fill: #27ae60; -fx-font-weight: bold;"/>
+                        </GridPane>
+
+                        <!-- Validation Panel -->
+                        <VBox spacing="10" style="-fx-padding: 10 0 0 0;">
+                            <Label text="Commentaires de validation:" style="-fx-font-weight: bold;"/>
+                            <TextArea fx:id="validationNotes" prefHeight="60" promptText="Notes, code budgétaire, motif de refus..." wrapText="true"/>
+
+                            <HBox spacing="15" alignment="CENTER_RIGHT">
+                                <Label fx:id="errorLabel" style="-fx-text-fill: #e74c3c;" visible="false"/>
+                                <Button fx:id="rejectButton" text="❌ REFUSER" onAction="#handleReject" disable="true"
+                                        style="-fx-background-color: #e74c3c; -fx-text-fill: white; -fx-font-weight: bold; -fx-padding: 10 25;"/>
+                                <Button fx:id="validateButton" text="✅ VALIDER FINANCIÈREMENT" onAction="#handleValidate" disable="true"
+                                        style="-fx-background-color: #27ae60; -fx-text-fill: white; -fx-font-weight: bold; -fx-padding: 10 25;"/>
+                            </HBox>
+                        </VBox>
+                    </VBox>
+
+                </SplitPane>
+            </Tab>
+
+            <!-- ==================== TAB 2: HISTORIQUE ==================== -->
+            <Tab text="📋 HISTORIQUE" closable="false">
+                <VBox spacing="10" style="-fx-padding: 15; -fx-background-color: white;">
+
+                    <!-- Filter Bar -->
+                    <HBox spacing="10" alignment="CENTER_LEFT">
+                        <Label text="Filtrer:" style="-fx-font-weight: bold; -fx-text-fill: #2c3e50;"/>
+                        <ComboBox fx:id="historyStatusFilter" promptText="Statut" prefWidth="150"/>
+                        <DatePicker fx:id="historyStartDate" promptText="Date début" prefWidth="130"/>
+                        <Label text="à" style="-fx-text-fill: #7f8c8d;"/>
+                        <DatePicker fx:id="historyEndDate" promptText="Date fin" prefWidth="130"/>
+                        <TextField fx:id="historySearchField" promptText="🔍 N° demande..." prefWidth="180"/>
+                        <Button text="Effacer" onAction="#handleClearHistoryFilters"
+                                style="-fx-background-color: #95a5a6; -fx-text-fill: white;"/>
+                        <Region HBox.hgrow="ALWAYS"/>
+                        <Button text="🔄 Actualiser" onAction="#handleRefreshHistory"
+                                style="-fx-background-color: #3498db; -fx-text-fill: white;"/>
+                    </HBox>
+
+                    <!-- Stats Summary -->
+                    <HBox spacing="20" style="-fx-padding: 5 0;">
+                        <Label fx:id="historyTotalLabel" text="Total: 0" style="-fx-font-weight: bold;"/>
+                        <Label fx:id="historyValidatedLabel" text="✅ Validées: 0" style="-fx-text-fill: #27ae60; -fx-font-weight: bold;"/>
+                        <Label fx:id="historyRejectedLabel" text="❌ Refusées: 0" style="-fx-text-fill: #e74c3c; -fx-font-weight: bold;"/>
+                        <Label fx:id="historyTotalAmountLabel" text="💰 Total validé: 0 DA" style="-fx-text-fill: #8e44ad; -fx-font-weight: bold;"/>
+                    </HBox>
+
+                    <!-- History Table -->
+                    <TableView fx:id="historyTable" VBox.vgrow="ALWAYS">
+                        <columns>
+                            <TableColumn fx:id="colHistoryDate" text="Date" prefWidth="150"/>
+                            <TableColumn fx:id="colHistoryRequest" text="N° Demande" prefWidth="150"/>
+                            <TableColumn fx:id="colHistoryUrgency" text="Urgence" prefWidth="100"/>
+                            <TableColumn fx:id="colHistoryRequestedBy" text="Demandé par" prefWidth="150"/>
+                            <TableColumn fx:id="colHistoryItems" text="Articles" prefWidth="80"/>
+                            <TableColumn fx:id="colHistoryAmount" text="Montant (DA)" prefWidth="140"/>
+                            <TableColumn fx:id="colHistoryStatus" text="Statut" prefWidth="130"/>
+                            <TableColumn fx:id="colHistoryValidatedBy" text="Validé par" prefWidth="150"/>
+                            <TableColumn fx:id="colHistoryNotes" text="Notes" prefWidth="200"/>
+                        </columns>
+                    </TableView>
+
+                    <HBox spacing="10" style="-fx-padding: 10 0 0 0;">
+                        <Label text="💡 Historique complet de toutes les validations financières"
+                               style="-fx-text-fill: #7f8c8d; -fx-font-style: italic;"/>
+                    </HBox>
+
+                </VBox>
+            </Tab>
+
+            <!-- ==================== TAB 3: FACTURES ==================== -->
+            <Tab text="🧾 FACTURES" closable="false">
+                <VBox spacing="10" style="-fx-padding: 15; -fx-background-color: white;">
+
+                    <HBox spacing="10" alignment="CENTER_LEFT">
+                        <Button fx:id="newInvoiceButton" text="➕ Nouvelle Facture" onAction="#handleNewInvoice"
+                                style="-fx-background-color: #8e44ad; -fx-text-fill: white; -fx-font-weight: bold; -fx-padding: 10 20;"/>
+                        <Region HBox.hgrow="ALWAYS"/>
+                        <TextField fx:id="invoiceSearchField" promptText="🔍 N° facture, fournisseur..." prefWidth="250"/>
+                    </HBox>
+
+                    <TableView fx:id="invoicesTable" VBox.vgrow="ALWAYS">
+                        <columns>
+                            <TableColumn fx:id="colInvoiceNumber" text="N° Facture" prefWidth="150"/>
+                            <TableColumn fx:id="colInvoiceDate" text="Date" prefWidth="120"/>
+                            <TableColumn fx:id="colInvoiceSupplier" text="Fournisseur" prefWidth="250"/>
+                            <TableColumn fx:id="colInvoiceAmount" text="Montant (DA)" prefWidth="140"/>
+                            <TableColumn fx:id="colInvoiceStatus" text="Statut" prefWidth="120"/>
+                            <TableColumn fx:id="colInvoiceDueDate" text="Échéance" prefWidth="120"/>
+                        </columns>
+                    </TableView>
+
+                    <HBox spacing="20">
+                        <Label fx:id="invoicesTotalLabel" text="Total factures: 0" style="-fx-font-weight: bold;"/>
+                        <Label fx:id="invoicesPendingLabel" text="En attente: 0 DA" style="-fx-text-fill: #e67e22; -fx-font-weight: bold;"/>
+                        <Label fx:id="invoicesPaidLabel" text="Payées: 0 DA" style="-fx-text-fill: #27ae60; -fx-font-weight: bold;"/>
+                    </HBox>
+
+                </VBox>
+            </Tab>
+
+        </TabPane>
+    </center>
+
+    <bottom>
+        <HBox alignment="CENTER_LEFT" spacing="20"
+              style="-fx-background-color: #1a5276; -fx-padding: 8 20;">
+            <Label fx:id="statusLabel" text="✅ Prêt" style="-fx-font-size: 11px; -fx-text-fill: #68d391;"/>
+            <Region HBox.hgrow="ALWAYS"/>
+            <Label text="Flux: SMP → Comptabilité (Validation) → Achat (Commande)"
+                   style="-fx-font-size: 11px; -fx-text-fill: #aed6f1;"/>
+        </HBox>
+    </bottom>
+
+</BorderPane>

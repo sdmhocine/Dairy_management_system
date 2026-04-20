@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox prefWidth="750.0" spacing="0" style="-fx-background-color: #f8fafc;" xmlns="http://javafx.com/javafx/8" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.giplait.inventory.presentation.controller.SupplierFormController">
+
+    <HBox alignment="CENTER_LEFT" prefHeight="70.0" spacing="20" style="-fx-background-color: white; -fx-padding: 0 30; -fx-border-color: #e2e8f0; -fx-border-width: 0 0 1 0;">
+        <VBox alignment="CENTER_LEFT" HBox.hgrow="ALWAYS">
+            <Label style="-fx-text-fill: #64748b; -fx-font-size: 11px; -fx-font-weight: bold; -fx-character-spacing: 1px;" text="ACHATS / FOURNISSEURS" />
+            <Label style="-fx-font-size: 20px; -fx-font-weight: bold; -fx-text-fill: #1e293b;" text="Fiche Fournisseur" />
+        </VBox>
+        <CheckBox fx:id="activeCheckBox" selected="true" style="-fx-text-fill: #16a34a; -fx-font-weight: bold;" text="FOURNISSEUR ACTIF" />
+    </HBox>
+
+    <ScrollPane fitToWidth="true" hbarPolicy="NEVER" style="-fx-background-color: transparent; -fx-background: #f8fafc;">
+        <VBox spacing="20" style="-fx-padding: 25;">
+
+            <VBox spacing="15" style="-fx-background-color: white; -fx-padding: 20; -fx-background-radius: 8; -fx-border-color: #e2e8f0;">
+                <Label style="-fx-font-weight: bold; -fx-text-fill: #334155;" text="📂 Identification de l'entreprise" />
+                <GridPane hgap="15" vgap="12">
+                    <columnConstraints>
+                        <ColumnConstraints minWidth="130" />
+                        <ColumnConstraints hgrow="ALWAYS" />
+                        <ColumnConstraints minWidth="100" />
+                        <ColumnConstraints hgrow="ALWAYS" />
+                    </columnConstraints>
+
+                    <Label text="Code :" />
+                    <TextField fx:id="codeField" editable="false" prefHeight="35" promptText="Auto-généré" style="-fx-background-color: #f1f5f9; -fx-font-weight: bold;" GridPane.columnIndex="1" />
+
+                    <Label text="NIF (Fiscal) :" GridPane.columnIndex="2" />
+                    <TextField fx:id="taxNumberField" prefHeight="35" GridPane.columnIndex="3" />
+
+                    <Label style="-fx-font-weight: bold;" text="Raison Sociale * :" GridPane.rowIndex="1" />
+                    <TextField fx:id="nameField" prefHeight="35" promptText="Nom de l'entreprise" GridPane.columnIndex="1" GridPane.columnSpan="3" GridPane.rowIndex="1" />
+                </GridPane>
+            </VBox>
+
+            <HBox spacing="20">
+                <VBox spacing="15" style="-fx-background-color: white; -fx-padding: 20; -fx-background-radius: 8; -fx-border-color: #e2e8f0;" HBox.hgrow="ALWAYS">
+                    <Label style="-fx-font-weight: bold; -fx-text-fill: #334155;" text="📍 Contact &amp; Adresse" />
+                    <GridPane hgap="10" vgap="10">
+                        <columnConstraints>
+                            <ColumnConstraints minWidth="110" />
+                            <ColumnConstraints hgrow="ALWAYS" />
+                        </columnConstraints>
+                        <Label text="Contact Pers. :" />
+                        <TextField fx:id="contactField" prefHeight="32" GridPane.columnIndex="1" />
+                        <Label text="Téléphone :" GridPane.rowIndex="1" />
+                        <TextField fx:id="phoneField" prefHeight="32" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+                        <Label text="Email :" GridPane.rowIndex="2" />
+                        <TextField fx:id="emailField" prefHeight="32" GridPane.columnIndex="1" GridPane.rowIndex="2" />
+                        <Label text="Adresse :" GridPane.rowIndex="3" />
+                        <TextArea fx:id="addressArea" prefHeight="60" wrapText="true" GridPane.columnIndex="1" GridPane.rowIndex="3" />
+                    </GridPane>
+                </VBox>
+
+                <VBox prefWidth="300" spacing="15" style="-fx-background-color: white; -fx-padding: 20; -fx-background-radius: 8; -fx-border-color: #e2e8f0;">
+                    <Label style="-fx-font-weight: bold; -fx-text-fill: #334155;" text="⚙️ Logistique &amp; Finance" />
+                    <VBox spacing="15">
+                        <VBox spacing="5">
+                            <Label style="-fx-font-size: 11px; -fx-text-fill: #64748b;" text="Conditions de paiement" />
+                            <ComboBox fx:id="paymentTermsCombo" maxWidth="Infinity" prefHeight="35" />
+                        </VBox>
+                        <VBox spacing="5">
+                            <Label style="-fx-font-size: 11px; -fx-text-fill: #64748b;" text="Délai de livraison (Jours)" />
+                            <TextField fx:id="leadTimeField" prefHeight="35" style="-fx-font-weight: bold; -fx-text-fill: #2563eb;" />
+                        </VBox>
+                    </VBox>
+                </VBox>
+            </HBox>
+            <Label fx:id="errorLabel" style="-fx-text-fill: #e11d48;" />
+        </VBox>
+    </ScrollPane>
+
+    <HBox alignment="CENTER_RIGHT" prefHeight="80.0" spacing="15" style="-fx-padding: 0 30; -fx-background-color: white; -fx-border-color: #e2e8f0; -fx-border-width: 1 0 0 0;">
+        <Button onAction="#handleCancel" prefHeight="40" prefWidth="120" style="-fx-background-color: transparent; -fx-text-fill: #64748b; -fx-font-weight: bold; -fx-cursor: hand;" text="ANNULER" />
+        <Button onAction="#handleSave" prefHeight="40" prefWidth="180" style="-fx-background-color: #1e293b; -fx-text-fill: white; -fx-font-weight: bold; -fx-background-radius: 6; -fx-cursor: hand;" text="ENREGISTRER" />
+    </HBox>
+</VBox>
